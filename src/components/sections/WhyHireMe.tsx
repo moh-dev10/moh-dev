@@ -20,7 +20,7 @@ export default function WhyHireMe() {
     <section
       id="why-hire-me"
       aria-labelledby="why-hire-me-title"
-      className="border-y border-[var(--border)] bg-white section-padding"
+      className="border-y border-[var(--border)] bg-[var(--surface)] section-padding"
     >
       <div className="container-main">
         {/* Section intro */}
@@ -72,7 +72,7 @@ export default function WhyHireMe() {
                   }`}
                 >
                   <div className="flex items-start gap-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-muted)] transition-colors duration-200 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--accent)] transition-colors duration-200 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[#08090B]">
                       <Icon
                         aria-hidden="true"
                         size={17}

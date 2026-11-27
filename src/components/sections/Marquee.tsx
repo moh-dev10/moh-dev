@@ -12,7 +12,7 @@ export default function Marquee() {
   return (
     <section
       aria-label="Technologies"
-      className="overflow-hidden border-y border-[var(--border)] bg-[var(--dark)] text-white"
+      className="overflow-hidden border-y border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]"
     >
       <div className="marquee-track flex w-max">
         {[...technologies, ...technologies].map((technology, index) => (
@@ -20,7 +20,7 @@ export default function Marquee() {
             key={`${technology}-${index}`}
             className="flex items-center"
           >
-            <span className="px-6 py-5 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-300 md:px-8 md:text-xs">
+            <span className="px-6 py-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)] md:px-8 md:text-xs">
               {technology}
             </span>
 

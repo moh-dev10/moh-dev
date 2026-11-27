@@ -16,19 +16,19 @@ export default function LanguageSwitcher({
 
   if (variant === "mobile") {
     return (
-      <div className={`flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-2 ${className}`}>
+      <div className={`flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 ${className}`}>
         <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-secondary)]">
-          <Globe size={14} className="text-accent" />
+          <Globe size={14} className="text-[var(--accent)]" />
           <span>Language / اللغة</span>
         </div>
-        <div className="flex items-center gap-1 rounded-lg bg-[var(--surface)] p-1 border border-[var(--border)]">
+        <div className="flex items-center gap-1 rounded-lg bg-[var(--background)] p-1 border border-[var(--border)]">
           <button
             type="button"
             lang="en"
             onClick={() => setLanguage("en")}
             className={`rounded-md px-3 py-1 font-mono text-xs transition-colors duration-200 ${
               language === "en"
-                ? "bg-[var(--dark)] text-white font-bold"
+                ? "bg-[var(--accent)] text-[#08090B] font-bold"
                 : "text-[var(--text-secondary)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -40,7 +40,7 @@ export default function LanguageSwitcher({
             onClick={() => setLanguage("ar")}
             className={`rounded-md px-3 py-1 text-xs transition-colors duration-200 ${
               language === "ar"
-                ? "bg-[var(--dark)] text-white font-bold"
+                ? "bg-[var(--accent)] text-[#08090B] font-bold"
                 : "text-[var(--text-secondary)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -55,7 +55,7 @@ export default function LanguageSwitcher({
     <div
       role="group"
       aria-label="Language selection"
-      className={`inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-0.5 text-xs font-mono transition-colors duration-200 hover:border-[var(--border-strong)] ${className}`}
+      className={`inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs font-mono transition-colors duration-200 hover:border-[var(--border-strong)] ${className}`}
     >
       <button
         type="button"
@@ -65,7 +65,7 @@ export default function LanguageSwitcher({
         aria-label="Switch to English"
         className={`rounded-full px-2.5 py-1 text-[10px] tracking-wider transition-all duration-200 ${
           language === "en"
-            ? "bg-white font-bold text-[var(--foreground)] shadow-xs"
+            ? "bg-[var(--surface-muted)] font-bold text-[var(--foreground)]"
             : "text-[var(--text-secondary)] hover:text-[var(--foreground)]"
         }`}
       >
@@ -79,7 +79,7 @@ export default function LanguageSwitcher({
         aria-label="التبديل إلى العربية"
         className={`rounded-full px-2.5 py-1 text-[10px] transition-all duration-200 ${
           language === "ar"
-            ? "bg-white font-bold text-[var(--foreground)] shadow-xs"
+            ? "bg-[var(--surface-muted)] font-bold text-[var(--foreground)]"
             : "text-[var(--text-secondary)] hover:text-[var(--foreground)]"
         }`}
       >

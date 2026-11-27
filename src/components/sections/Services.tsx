@@ -46,7 +46,7 @@ export default function Services() {
             <a
               href="#contact"
               onClick={handlePricingClick}
-              className="mt-4 group max-w-fit flex items-center gap-2 font-semibold px-4 py-2.5 border border-[var(--border)] rounded-full hover:!text-white hover:!bg-black transition-all duration-200 text-xs md:text-sm"
+              className="mt-4 group max-w-fit flex items-center gap-2 font-semibold px-4 py-2.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] rounded-full hover:border-[var(--accent)] hover:!bg-[var(--accent)] hover:!text-[#08090B] transition-all duration-200 text-xs md:text-sm"
             >
               <span>{t.services.detailedPricing}</span>
 

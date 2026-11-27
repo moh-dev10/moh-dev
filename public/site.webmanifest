@@ -4,8 +4,8 @@
   "description": "Portfolio of Mohamed Hadou (Moh Dev) — Full-Stack Web Developer building modern websites, eCommerce platforms, and custom web applications.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -81,7 +81,7 @@ export default function Footer() {
             type="button"
             onClick={handleScrollToTop}
             aria-label={isRTL ? "الرجوع إلى أعلى الصفحة" : "Scroll to top"}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-secondary)] transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--accent)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B]"
           >
             <ArrowUp size={15} />
           </button>

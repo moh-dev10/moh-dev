@@ -42,7 +42,7 @@ export default function ProjectGrid({
           <button
             type="button"
             onClick={onResetFilter}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-5 py-2.5 font-mono text-xs font-medium !text-white transition-all duration-200 hover:bg-[var(--accent)] hover:-translate-y-0.5 cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 font-mono text-xs font-semibold !text-[#08090B] transition-all duration-200 hover:bg-[#F5F5F5] hover:-translate-y-0.5 cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>{t.projectsPage.resetFilter}</span>

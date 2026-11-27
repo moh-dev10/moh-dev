@@ -5,27 +5,29 @@
 ======================================== */
 
 :root {
-  --background: #f6f7f9;
-  --foreground: #111827;
+  /* Minimalist Black & Silver Brand Palette */
+  --background: #08090B;
+  --foreground: #F5F5F5;
 
-  --surface: #ffffff;
-  --surface-muted: #eef1f5;
+  --surface: #17191D;
+  --surface-muted: #30343B;
 
-  --border: #dfe3e8;
-  --border-strong: #c8ced6;
+  --border: #30343B;
+  --border-strong: #464B54;
 
-  --text-primary: #111827;
-  --text-secondary: #5f6875;
-  --text-muted: #8a939f;
+  --text-primary: #F5F5F5;
+  --text-secondary: #858991;
+  --text-muted: #858991;
 
-  /* Tech accent */
-  --accent: #2563eb;
-  --accent-rgb: 37 99 235;
-  --accent-bright: #3b82f6;
-  --accent-dark: #1d4ed8;
+  /* Metallic Silver accent */
+  --accent: #C5C7CC;
+  --accent-rgb: 197 199 204;
+  --accent-bright: #F5F5F5;
+  --accent-dark: #A6A9B0;
+  --accent-foreground: #08090B;
 
-  --dark: #0a0a0a;
-  --dark-surface: #111111;
+  --dark: #08090B;
+  --dark-surface: #17191D;
 
   /* English / LTR Font Families */
   --font-primary-en: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -276,7 +278,7 @@ svg *,
 
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--accent-foreground);
 }
 
 /* ========================================
@@ -370,7 +372,7 @@ svg *,
 
 .dark-section {
   background: var(--dark);
-  color: white;
+  color: var(--foreground);
 }
 
 
@@ -395,12 +397,12 @@ svg *,
   background-image:
     linear-gradient(
       to right,
-      rgb(var(--accent-rgb) / 0.12) 1px,
+      rgb(var(--accent-rgb) / 0.06) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgb(var(--accent-rgb) / 0.12) 1px,
+      rgb(var(--accent-rgb) / 0.06) 1px,
       transparent 1px
     );
 
@@ -410,12 +412,12 @@ svg *,
   background-image:
     linear-gradient(
       to right,
-      rgba(37, 99, 235, 0.12) 1px,
+      rgb(var(--accent-rgb) / 0.06) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(37, 99, 235, 0.12) 1px,
+      rgb(var(--accent-rgb) / 0.06) 1px,
       transparent 1px
     );
   background-size: 24px 24px;
@@ -427,12 +429,12 @@ svg *,
   background-image:
     linear-gradient(
       to right,
-      rgba(37, 99, 235, 0.15) 1px,
+      rgb(var(--accent-rgb) / 0.07) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(37, 99, 235, 0.15) 1px,
+      rgb(var(--accent-rgb) / 0.07) 1px,
       transparent 1px
     );
   background-size: 48px 48px;

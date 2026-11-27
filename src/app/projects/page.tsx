@@ -188,7 +188,7 @@ export default function ProjectsPage() {
 
               <Link
                 href="/#contact"
-                className="mt-8 inline-flex items-center rounded-full bg-[var(--text-primary)] px-6 py-3 font-medium !text-white transition-transform duration-300 hover:-translate-y-1"
+                className="mt-8 inline-flex items-center rounded-full bg-[var(--accent)] px-6 py-3 font-semibold !text-[#08090B] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5F5F5]"
               >
                 {t.projectsPage.ctaButton}
               </Link>

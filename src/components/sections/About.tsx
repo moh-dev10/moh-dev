@@ -51,9 +51,9 @@ export default function About() {
                 {t.about.principles.map((p) => (
                   <div
                     key={p.label}
-                    className="flex items-start gap-3 bg-white border border-[var(--border)] p-4 rounded-xl"
+                    className="flex items-start gap-3 bg-[var(--surface)] border border-[var(--border)] p-4 rounded-xl"
                   >
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--dark)] text-sm font-bold text-white">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/35 bg-[var(--surface-muted)] text-sm font-bold text-[var(--accent)]">
                       ✓
                     </span>
                     <div className="flex flex-col">

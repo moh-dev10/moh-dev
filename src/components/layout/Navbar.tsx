@@ -57,7 +57,7 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={handleCtaClick}
-            className="rounded-3xl bg-[var(--dark)] !text-white border border-[var(--foreground)] px-5 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-200 hover:border-accent hover:bg-[var(--accent)] hover:!text-white whitespace-nowrap"
+            className="rounded-3xl bg-[var(--surface)] !text-[var(--foreground)] border border-[var(--border-strong)] px-5 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:!text-[#08090B] whitespace-nowrap"
           >
             {t.nav.cta}
           </a>

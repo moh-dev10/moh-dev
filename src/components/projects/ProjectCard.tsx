@@ -97,7 +97,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 bg-[var(--surface-muted)]
                 px-3 py-1.5
                 font-mono text-[10px] uppercase tracking-wider
-                text-[var(--text-secondary)]
+                text-[var(--accent)]
               "
             >
               {technology}
@@ -129,7 +129,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 font-mono text-[10px] uppercase tracking-wider
                 text-[var(--foreground)]
                 transition-all duration-200
-                hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:!text-white
+                hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:!text-[#08090B]
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
                 focus-visible:outline-[var(--accent)]
@@ -158,12 +158,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               className="
                 group/link inline-flex items-center gap-2 rounded-md
-                border border-black bg-black px-5 py-3
-                font-mono text-[10px] uppercase tracking-wider !text-white
+                border border-[var(--accent)] bg-[var(--accent)] px-5 py-3
+                font-mono text-[10px] font-semibold uppercase tracking-wider !text-[#08090B]
                 transition-all duration-200
                 hover:-translate-y-0.5
-                hover:border-[var(--accent)]
-                hover:bg-[var(--accent)]
+                hover:border-[#F5F5F5]
+                hover:bg-[#F5F5F5]
               "
             >
               <span>{t.work.liveDemo}</span>
@@ -172,7 +172,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 aria-hidden="true"
                 size={13}
                 className="
-                  text-white transition-transform duration-200
+                  text-current transition-transform duration-200
                   group-hover/link:translate-x-0.5
                   rtl:group-hover/link:-translate-x-0.5
                 "

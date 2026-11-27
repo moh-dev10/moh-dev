@@ -53,8 +53,8 @@ export default function ProjectFilterBar({
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]
                 ${
                   isActive
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm shadow-[var(--accent)]/25"
-                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)] hover:text-[var(--text-primary)]"
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[#08090B] font-semibold"
+                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
                 }
               `}
             >
@@ -67,8 +67,8 @@ export default function ProjectFilterBar({
                   font-mono text-[11px] font-semibold transition-colors duration-200
                   ${
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-[var(--surface-muted)] text-[var(--text-muted)] group-hover:bg-[var(--border)] group-hover:text-[var(--text-primary)]"
+                      ? "bg-[#08090B]/15 text-[#08090B]"
+                      : "bg-[var(--surface-muted)] text-[var(--accent)] group-hover:bg-[var(--background)] group-hover:text-[var(--foreground)]"
                   }
                 `}
                 aria-label={`${cat.count} projects`}

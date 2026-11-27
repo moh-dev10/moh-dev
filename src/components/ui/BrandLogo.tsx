@@ -27,7 +27,7 @@ export default function BrandLogo({
     lg: "text-2xl",
   }[size];
 
-  const textColor = inverted ? "text-white" : "text-[var(--foreground)]";
+  const textColor = inverted ? "text-[var(--accent-foreground)]" : "text-[var(--foreground)]";
 
   return (
     <span
@@ -37,12 +37,12 @@ export default function BrandLogo({
       {/* Monogram squircle icon mark */}
       {variant !== "text" && (
         <span
-          className={`flex shrink-0 items-center justify-center border border-[var(--accent)]/30 bg-[var(--dark)] font-extrabold text-white shadow-xs ${markDimensions}`}
+          className={`flex shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--surface)] font-extrabold text-[var(--foreground)] ${markDimensions}`}
           aria-hidden="true"
         >
           <span className="relative flex items-center">
             <span>M</span>
-            <span className="text-accent text-[0.9em] leading-none">.</span>
+            <span className="text-[var(--accent)] text-[0.9em] leading-none">.</span>
           </span>
         </span>
       )}
@@ -50,7 +50,7 @@ export default function BrandLogo({
       {/* Wordmark */}
       {variant !== "mark" && (
         <span className={`${textDimensions} ${textColor} leading-none font-extrabold`}>
-          Moh<span className="text-accent">.</span>Dev
+          Moh<span className="text-[var(--accent)]">.</span>Dev
         </span>
       )}
     </span>

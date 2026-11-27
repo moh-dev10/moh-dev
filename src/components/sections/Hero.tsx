@@ -43,10 +43,10 @@ export default function Hero() {
         <div className="max-w-3xl">
           {/* Eyebrow */}
           <div className="hero-enter hero-enter-delay-1 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-green-500"
+                className="h-2 w-2 rounded-full bg-[var(--accent)]"
               />
               {t.hero.availableBadge}
             </span>
@@ -80,7 +80,7 @@ export default function Hero() {
             <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, "#contact")}
-              className="group inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.08em] !text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-dark)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+              className="group inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] !text-[#08090B] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               <span>{t.hero.ctaPrimary}</span>
               <ArrowForward
@@ -94,7 +94,7 @@ export default function Hero() {
             <a
               href="#work"
               onClick={(e) => handleScrollTo(e, "#work")}
-              className="group inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-white/50 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+              className="group inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               <span>{t.hero.ctaSecondary}</span>
               <ArrowCorner

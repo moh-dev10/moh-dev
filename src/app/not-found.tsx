@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20"
+          className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all hover:-translate-y-0.5 hover:bg-[#F5F5F5]"
         >
           <ArrowLeft size={14} />
           <span>All Projects</span>

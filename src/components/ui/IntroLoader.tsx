@@ -41,30 +41,30 @@ export default function IntroLoader({
 
   return (
      <div
-       className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#0a0a0a] text-white transition-all duration-500 ease-out ${
+       className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#08090B] text-[#F5F5F5] transition-all duration-500 ease-out ${
          progress >= 100
            ? "pointer-events-none scale-[1.02] opacity-0"
            : "scale-100 opacity-100"
        }`}
      >    <div className="w-[min(540px,calc(100%-40px))]">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#858991]">
         <span>MOH_DEV — PORTFOLIO</span>
 
         <span>{progress}%</span>
       </div>
 
-      <h1 className="mt-8 font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl">
+      <h1 className="mt-8 font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl text-[#F5F5F5]">
         MOH<span className="text-[var(--accent)]">°</span>DEV
       </h1>
 
-      <div className="mt-8 h-0.75 w-full bg-white/15">
+      <div className="mt-8 h-0.75 w-full bg-[#30343B]">
         <div
           className="h-full bg-[var(--accent)] transition-[width] duration-100 "
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+      <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#858991]">
         INITIALIZING / WEB SYSTEMS — READY
       </p>
     </div>

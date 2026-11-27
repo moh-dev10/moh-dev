@@ -152,7 +152,7 @@ export default function MobileMenu() {
                   duration: 0.2,
                   ease: "easeOut",
                 }}
-                className="group mt-4 flex items-center justify-center gap-4 rounded-3xl border border-[var(--border)] bg-[var(--accent)] px-5 py-3.5 text-base font-bold !text-white"
+                className="group mt-4 flex items-center justify-center gap-4 rounded-3xl border border-[var(--accent)] bg-[var(--accent)] px-5 py-3.5 text-base font-bold !text-[#08090B] transition-colors hover:bg-[#F5F5F5]"
               >
                 <span>{t.nav.mobileCta}</span>
                 <ArrowIcon

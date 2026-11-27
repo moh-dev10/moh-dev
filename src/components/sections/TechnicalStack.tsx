@@ -60,7 +60,7 @@ export default function TechnicalStack() {
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 font-mono text-xs text-[var(--foreground)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--accent)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
                       >
                         {skill}
                       </span>
