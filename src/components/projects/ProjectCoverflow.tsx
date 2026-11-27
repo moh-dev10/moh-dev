@@ -305,7 +305,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
             h-11 w-11 items-center justify-center rounded-full
             border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md
             text-[var(--foreground)] shadow-md transition-all duration-200
-            hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B] hover:scale-105
+            hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] hover:scale-105
             active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
           "
         >
@@ -321,7 +321,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
             h-11 w-11 items-center justify-center rounded-full
             border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md
             text-[var(--foreground)] shadow-md transition-all duration-200
-            hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B] hover:scale-105
+            hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] hover:scale-105
             active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
           "
         >
@@ -407,7 +407,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                     </div>
 
                     {/* Corner index badge */}
-                    <div className="absolute bottom-3.5 end-3.5 z-10 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[#08090B]/85 backdrop-blur-md px-3 py-1 font-mono text-[11px] font-semibold text-[var(--foreground)] shadow-xs">
+                    <div className="absolute bottom-3.5 end-3.5 z-10 flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md px-3 py-1 font-mono text-[11px] font-semibold text-[var(--foreground)] shadow-xs">
                       <span className="text-[var(--accent)]">{formatIndex(idx + 1)}</span>
                       <span className="text-[var(--text-muted)]">/</span>
                       <span>{formatIndex(total)}</span>
@@ -495,9 +495,9 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                             className="
                               group/link inline-flex items-center gap-2 rounded-md
                               border border-[var(--accent)] bg-[var(--accent)] px-3.5 py-1.5
-                              font-mono text-xs font-semibold uppercase tracking-wider !text-[#08090B]
+                              font-mono text-xs font-semibold uppercase tracking-wider !text-[var(--accent-foreground)]
                               transition-all duration-200
-                              hover:-translate-y-0.5 hover:border-[#F5F5F5] hover:bg-[#F5F5F5]
+                              hover:-translate-y-0.5 hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]
                               focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent
                             "
                           >
@@ -650,7 +650,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
               flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full
               border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]
               shadow-xs transition-all duration-200
-              hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B]
+              hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]
               active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
             "
           >
@@ -671,7 +671,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full
                 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]
                 shadow-xs transition-all duration-200
-                hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B]
+                hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]
                 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
               "
             >
@@ -686,7 +686,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full
                 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]
                 shadow-xs transition-all duration-200
-                hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B]
+                hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]
                 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
               "
             >

@@ -37,7 +37,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
 
   return (
     <article
-      className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--accent)] selection:text-[#08090B]"
+      className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--accent)] selection:text-[var(--accent-foreground)]"
       dir={isRTL ? "rtl" : "ltr"}
     >
       {/* Subtle silver ambient sheen */}
@@ -45,7 +45,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden opacity-40"
       >
-        <div className="absolute left-1/2 -top-40 h-[440px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(197,199,204,0.08)_0%,rgba(0,0,0,0)_70%)] blur-3xl" />
+        <div className="absolute left-1/2 -top-40 h-[440px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgb(var(--accent-rgb)/0.1)_0%,transparent_70%)] blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 pt-28 pb-24 sm:px-6 md:pt-36 lg:px-8">
@@ -116,9 +116,9 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                   className="
                     group inline-flex items-center gap-2 rounded-md
                     border border-[var(--accent)] bg-[var(--accent)] px-6 py-3
-                    font-mono text-xs font-semibold uppercase tracking-wider text-[#08090B]
+                    font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)]
                     transition-all duration-200
-                    hover:-translate-y-0.5 hover:border-[#F5F5F5] hover:bg-[#F5F5F5]
+                    hover:-translate-y-0.5 hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]
                     focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]
                   "
                 >
@@ -152,7 +152,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="group relative mt-12 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl"
           >
-            <div className="relative aspect-[16/9] w-full bg-[#08090B]">
+            <div className="relative aspect-[16/9] w-full bg-[var(--surface-muted)]">
               <Image
                 src={data.heroImage}
                 alt={`${data.title} - Showcase`}
@@ -481,7 +481,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                 key={i}
                 className="overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)]"
               >
-                <div className="relative aspect-[16/9] w-full bg-[#08090B]">
+                <div className="relative aspect-[16/9] w-full bg-[var(--surface-muted)]">
                   <Image
                     src={item.url}
                     alt={item.caption}
@@ -540,9 +540,9 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                     className="
                       group inline-flex items-center gap-2 rounded-md
                       border border-[var(--accent)] bg-[var(--accent)] px-6 py-3
-                      font-mono text-xs font-semibold uppercase tracking-wider text-[#08090B]
+                      font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)]
                       transition-all duration-200
-                      hover:-translate-y-0.5 hover:border-[#F5F5F5] hover:bg-[#F5F5F5]
+                      hover:-translate-y-0.5 hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)]
                     "
                   >
                     <span>{t.caseStudy.viewProject}</span>
@@ -559,7 +559,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
           <nav className="border-t border-[var(--border)] pt-16 text-center">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all hover:-translate-y-0.5 hover:bg-[#F5F5F5]"
+              className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
             >
               <BackArrow size={14} />
               <span>{t.caseStudy.returnToAll}</span>

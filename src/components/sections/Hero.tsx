@@ -80,7 +80,7 @@ export default function Hero() {
             <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, "#contact")}
-              className="group inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] !text-[#08090B] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+              className="group inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] !text-[var(--accent-foreground)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               <span>{t.hero.ctaPrimary}</span>
               <ArrowForward

@@ -3,6 +3,7 @@
 import { useRouter, usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import BrandLogo from "@/components/ui/BrandLogo";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
@@ -42,8 +43,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-12">
-      <div className="container-main flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-12 transition-colors duration-200">
+      <div className="container-main flex flex-col lg:flex-row items-center justify-between gap-6">
         <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
           <a
             href="#hero"
@@ -61,8 +62,11 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[var(--text-secondary)]"
+          >
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -75,11 +79,15 @@ export default function Footer() {
             ))}
           </nav>
 
+          <span className="hidden sm:inline text-[var(--border-strong)]">|</span>
+
+          <SocialLinks variant="footer" />
+
           <button
             type="button"
             onClick={handleScrollToTop}
             aria-label={t.footer.scrollToTop}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--accent)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--accent)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] cursor-pointer"
           >
             <ArrowUp size={15} />
           </button>

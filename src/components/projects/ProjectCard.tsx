@@ -129,7 +129,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 font-mono text-[10px] uppercase tracking-wider
                 text-[var(--foreground)]
                 transition-all duration-200
-                hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:!text-[#08090B]
+                hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:!text-[var(--accent-foreground)]
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
                 focus-visible:outline-[var(--accent)]
@@ -159,11 +159,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               className="
                 group/link inline-flex items-center gap-2 rounded-md
                 border border-[var(--accent)] bg-[var(--accent)] px-5 py-3
-                font-mono text-[10px] font-semibold uppercase tracking-wider !text-[#08090B]
+                font-mono text-[10px] font-semibold uppercase tracking-wider !text-[var(--accent-foreground)]
                 transition-all duration-200
                 hover:-translate-y-0.5
-                hover:border-[#F5F5F5]
-                hover:bg-[#F5F5F5]
+                hover:border-[var(--accent-hover)]
+                hover:bg-[var(--accent-hover)]
               "
             >
               <span>{t.work.liveDemo}</span>

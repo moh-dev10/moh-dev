@@ -1,6 +1,7 @@
 "use client";
 
 import MotionLink from "../ui/MotionLink";
+import SocialLinks from "../ui/SocialLinks";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Contact() {
@@ -17,7 +18,7 @@ export default function Contact() {
           <h2 className="mt-4 font-heading text-4xl font-bold tracking-tight md:text-6xl">
             {t.contact.titleLine1}
             <br />
-            <span className="font-serif font-normal italic text-accent">
+            <span className="font-serif font-normal italic text-accent not-italic">
               {t.contact.titleHighlight}
             </span>
           </h2>
@@ -38,7 +39,7 @@ export default function Contact() {
             </p>
             <a
               href="mailto:mohamedhadou820@email.com"
-              className="mt-2 inline-block hover:text-accent font-mono text-sm"
+              className="mt-2 inline-block hover:text-accent font-mono text-sm transition-colors duration-200"
               dir="ltr"
             >
               mohamedhadou820@email.com
@@ -57,31 +58,21 @@ export default function Contact() {
               {t.contact.socialLabel}
             </p>
 
-            <div className="mt-2 flex gap-4 text-sm">
-              <a
-                href="https://github.com/moh-dev10"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://linkedin.com/in/moh-dev10"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://instagram.com/mohdev10"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent"
-              >
-                Instagram
-              </a>
+            <div className="mt-3 flex flex-col gap-3">
+              <SocialLinks variant="contact" />
+
+              <div>
+                <a
+                  href="https://github.com/moh-dev10"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t.social.githubAria}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-200 hover:text-accent"
+                >
+                  <span>{t.social.githubLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

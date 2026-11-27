@@ -9,6 +9,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import BrandLogo from "../ui/BrandLogo";
 
 const technologies = [
   "React",
@@ -31,13 +32,13 @@ export default function HeroVisual() {
       />
       <div className="animate-float-slow relative mx-auto w-full max-w-[620px]">
         {/* Main browser / developer card */}
-        <div className="relative z-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+        <div className="relative z-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-colors duration-200">
           {/* Browser bar */}
           <div className="flex h-12 items-center justify-between border-b border-[var(--border)] px-4">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-[#30343B]" />
-              <span className="h-3 w-3 rounded-full bg-[#464B54]" />
-              <span className="h-3 w-3 rounded-full bg-[#858991]" />
+              <span className="h-3 w-3 rounded-full bg-[var(--border)]" />
+              <span className="h-3 w-3 rounded-full bg-[var(--border-strong)]" />
+              <span className="h-3 w-3 rounded-full bg-[var(--text-secondary)]" />
             </div>
 
             <span className="font-mono text-[10px] text-[var(--text-muted)]">
@@ -53,9 +54,7 @@ export default function HeroVisual() {
           <div className="px-6 pt-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)] font-heading text-lg font-bold text-[var(--foreground)]">
-                  M<span className="text-[var(--accent)]">.</span>
-                </div>
+                <BrandLogo variant="mark" size="lg" />
 
                 <div>
                   <div className="flex items-center gap-2">
@@ -87,21 +86,21 @@ export default function HeroVisual() {
           </div>
 
           {/* Code panel - LTR for code consistency */}
-          <div dir="ltr" className="mx-6 mt-5 overflow-hidden rounded-xl border border-[var(--border)] bg-[#08090B] text-left">
+          <div dir="ltr" className="mx-6 mt-5 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--code-bg)] text-left">
             {/* Code header */}
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div className="flex items-center gap-2">
                 <Code2
                   size={13}
-                  className="text-[var(--accent)]"
+                  className="text-[var(--code-accent)]"
                 />
 
-                <span className="font-mono text-[10px] text-[#858991]">
+                <span className="font-mono text-[10px] text-[var(--code-muted)]">
                   developer.ts
                 </span>
               </div>
 
-              <span className="font-mono text-[9px] text-[#858991]">
+              <span className="font-mono text-[9px] text-[var(--code-muted)]">
                 TypeScript
               </span>
             </div>
@@ -109,54 +108,54 @@ export default function HeroVisual() {
             {/* Code */}
             <div className="px-5 py-5 font-mono text-[11px] leading-6">
               <p>
-                <span className="text-[#858991]">const</span>{" "}
-                <span className="text-[#F5F5F5]">developer</span>{" "}
-                <span className="text-[#858991]">=</span>{" "}
-                <span className="text-[#C5C7CC]">{"{"}</span>
+                <span className="text-[var(--code-muted)]">const</span>{" "}
+                <span className="text-[var(--code-text)]">developer</span>{" "}
+                <span className="text-[var(--code-muted)]">=</span>{" "}
+                <span className="text-[var(--code-accent)]">{"{"}</span>
               </p>
 
               <p className="pl-5">
-                <span className="text-[#858991]">stack:</span>{" "}
-                <span className="text-[#C5C7CC]">
+                <span className="text-[var(--code-muted)]">stack:</span>{" "}
+                <span className="text-[var(--code-accent)]">
                   [&quot;React&quot;, &quot;Next.js&quot;,
                 </span>
               </p>
 
-              <p className="pl-14 text-[#C5C7CC]">
+              <p className="pl-14 text-[var(--code-accent)]">
                 &quot;Node.js&quot;, &quot;PostgreSQL&quot;]
               </p>
 
               <p className="pl-5">
-                <span className="text-[#858991]">focus:</span>{" "}
-                <span className="text-[#F5F5F5]">
+                <span className="text-[var(--code-muted)]">focus:</span>{" "}
+                <span className="text-[var(--code-text)]">
                   {t.hero.visual.codeFocus}
                 </span>
-                <span className="text-[#858991]">,</span>
+                <span className="text-[var(--code-muted)]">,</span>
               </p>
 
               <p className="pl-5">
-                <span className="text-[#858991]">architecture:</span>{" "}
-                <span className="text-[#C5C7CC]">
+                <span className="text-[var(--code-muted)]">architecture:</span>{" "}
+                <span className="text-[var(--code-accent)]">
                   {t.hero.visual.codeArch}
                 </span>
-                <span className="text-[#858991]">,</span>
+                <span className="text-[var(--code-muted)]">,</span>
               </p>
 
               <p className="pl-5">
-                <span className="text-[#858991]">performance:</span>{" "}
-                <span className="text-[#C5C7CC]">
+                <span className="text-[var(--code-muted)]">performance:</span>{" "}
+                <span className="text-[var(--code-accent)]">
                   {t.hero.visual.codePerf}
                 </span>
               </p>
 
               <p>
-                <span className="text-[#C5C7CC]">{"};"}</span>
+                <span className="text-[var(--code-accent)]">{"};"}</span>
               </p>
             </div>
           </div>
 
           {/* Build output */}
-          <div className="mx-6 mt-3 rounded-xl border border-[var(--border)] bg-[#08090B]/60 px-4 py-4">
+          <div className="mx-6 mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 px-4 py-4">
             <div dir="ltr" className="flex items-center gap-2 font-mono text-[10px]">
               <span className="text-[var(--text-muted)]">$</span>
               <span className="text-[var(--text-secondary)]">npm run build</span>
@@ -178,23 +177,23 @@ export default function HeroVisual() {
             {technologies.map((technology) => (
               <span
                 key={technology}
-                className="rounded-full border border-[var(--border)] bg-[#08090B] px-3 py-1.5 font-mono text-[9px] text-[var(--text-secondary)]"
+                className="rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 font-mono text-[9px] text-[var(--text-secondary)]"
               >
                 {technology}
               </span>
             ))}
 
-            <span className="rounded-full bg-[var(--accent)] px-3 py-1.5 font-mono text-[9px] font-semibold text-[#08090B]">
+            <span className="rounded-full bg-[var(--accent)] px-3 py-1.5 font-mono text-[9px] font-semibold text-[var(--accent-foreground)]">
               {t.hero.visual.more}
             </span>
           </div>
         </div>
 
         {/* Floating conversion card - mirrored position in RTL */}
-        <div className={`animate-float absolute top-24 z-20 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 shadow-[0_15px_40px_rgba(0,0,0,0.45)] ${
+        <div className={`animate-float absolute top-24 z-20 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-3 shadow-[var(--shadow-float)] ${
           isRTL ? "-right-8" : "-left-10"
         }`}>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent)] text-[#08090B]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)]">
             <ArrowIcon size={18} />
           </div>
 
@@ -210,7 +209,7 @@ export default function HeroVisual() {
         </div>
 
         {/* Floating performance card - mirrored position in RTL */}
-        <div className={`animate-float absolute -bottom-8 z-20 rounded-xl border border-[var(--border)] bg-[#08090B] px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.55)] ${
+        <div className={`animate-float absolute -bottom-8 z-20 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-float)] ${
           isRTL ? "-left-7" : "-right-7"
         }`}>
           <div className="flex items-center gap-2">

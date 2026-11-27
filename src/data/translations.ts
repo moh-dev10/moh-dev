@@ -43,6 +43,19 @@ export interface TranslationContent {
     closeMenu: string;
     languageLabel: string;
     backToTop: string;
+    switchToLight: string;
+    switchToDark: string;
+  };
+  social: {
+    instagramLabel: string;
+    instagramAria: string;
+    facebookLabel: string;
+    facebookPending: string;
+    linkedinLabel: string;
+    linkedinPending: string;
+    githubLabel: string;
+    githubAria: string;
+    pendingBadge: string;
   };
   footer: {
     copyright: string;
@@ -218,6 +231,19 @@ export const translations: Record<Language, TranslationContent> = {
       closeMenu: "Close menu",
       languageLabel: "Language",
       backToTop: "Moh Dev - Back to top",
+      switchToLight: "Switch to Light Mode",
+      switchToDark: "Switch to Dark Mode",
+    },
+    social: {
+      instagramLabel: "Instagram",
+      instagramAria: "Moh Dev on Instagram (opens in a new tab)",
+      facebookLabel: "Facebook",
+      facebookPending: "Facebook — profile URL pending",
+      linkedinLabel: "LinkedIn",
+      linkedinPending: "LinkedIn — profile URL pending",
+      githubLabel: "GitHub",
+      githubAria: "Moh Dev on GitHub (opens in a new tab)",
+      pendingBadge: "Soon",
     },
     footer: {
       copyright: "© 2026 Mohamed Hadou (Moh Dev). All rights reserved.",
@@ -462,6 +488,19 @@ export const translations: Record<Language, TranslationContent> = {
       closeMenu: "Fermer le menu",
       languageLabel: "Langue",
       backToTop: "Moh Dev - Haut de page",
+      switchToLight: "Passer en mode clair",
+      switchToDark: "Passer en mode sombre",
+    },
+    social: {
+      instagramLabel: "Instagram",
+      instagramAria: "Moh Dev sur Instagram (nouvel onglet)",
+      facebookLabel: "Facebook",
+      facebookPending: "Facebook — lien en attente",
+      linkedinLabel: "LinkedIn",
+      linkedinPending: "LinkedIn — lien en attente",
+      githubLabel: "GitHub",
+      githubAria: "Moh Dev sur GitHub (nouvel onglet)",
+      pendingBadge: "Bientôt",
     },
     footer: {
       copyright: "© 2026 Mohamed Hadou (Moh Dev). Tous droits réservés.",
@@ -706,6 +745,19 @@ export const translations: Record<Language, TranslationContent> = {
       closeMenu: "غلق القائمة",
       languageLabel: "اللغة",
       backToTop: "Moh Dev - الرجوع للفوق",
+      switchToLight: "تفعيل الوضع الفاتح",
+      switchToDark: "تفعيل الوضع الداكن",
+    },
+    social: {
+      instagramLabel: "إنستغرام",
+      instagramAria: "حساب Moh Dev على إنستغرام (يفتح في تبويب جديد)",
+      facebookLabel: "فيسبوك",
+      facebookPending: "فيسبوك — الرابط غير متوفر حالياً",
+      linkedinLabel: "لينكدإن",
+      linkedinPending: "لينكدإن — الرابط غير متوفر حالياً",
+      githubLabel: "جيت هب",
+      githubAria: "حساب Moh Dev على GitHub (يفتح في تبويب جديد)",
+      pendingBadge: "قريباً",
     },
     footer: {
       copyright: "© 2026 محمد حدو (Moh Dev). كامل الحقوق محفوظة.",

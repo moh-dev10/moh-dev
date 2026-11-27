@@ -22,8 +22,7 @@ export default function StructuredData() {
     telephone: "+213794298501",
     sameAs: [
       "https://github.com/moh-dev10",
-      "https://linkedin.com/in/moh-dev10",
-      "https://instagram.com/mohdev10",
+      "https://www.instagram.com/mohdev10/",
     ],
     address: {
       "@type": "PostalAddress",

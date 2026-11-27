@@ -69,7 +69,7 @@ export default function LanguageSwitcher({
                   opt.code !== "ar" ? "font-mono" : "font-medium"
                 } ${
                   active
-                    ? "bg-[var(--accent)] text-[#08090B] font-bold"
+                    ? "bg-[var(--accent)] text-[var(--accent-foreground)] font-bold"
                     : "text-[var(--text-secondary)] hover:text-[var(--foreground)]"
                 }`}
               >

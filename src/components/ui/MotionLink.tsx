@@ -23,7 +23,7 @@ export default function MotionLink({
         stiffness: 400,
         damping: 20,
       }}
-      className="mt-8 inline-block rounded-3xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#08090B]! transition-colors duration-200 hover:bg-[#F5F5F5]"
+      className="mt-8 inline-block rounded-3xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold !text-[var(--accent-foreground)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
     >
       {children}
     </motion.a>

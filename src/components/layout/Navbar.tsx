@@ -4,6 +4,7 @@ import { useRouter, usePathname } from "next/navigation";
 import MobileMenu from "./MobileMenu";
 import DesktopNav from "./DesktopNav";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -35,7 +36,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md transition-colors duration-200">
       <nav className="container-main flex h-16 items-center justify-between gap-4">
         {/* Brand / Logo */}
         <a
@@ -50,21 +51,23 @@ export default function Navbar() {
         {/* Navigation */}
         <DesktopNav />
 
-        {/* Language switcher & CTA */}
-        <div className="hidden items-center gap-4 md:flex shrink-0">
+        {/* Theme toggle, Language switcher & CTA */}
+        <div className="hidden items-center gap-3 md:flex shrink-0">
+          <ThemeToggle />
           <LanguageSwitcher />
 
           <a
             href="#contact"
             onClick={handleCtaClick}
-            className="rounded-3xl bg-[var(--surface)] !text-[var(--foreground)] border border-[var(--border-strong)] px-5 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:!text-[#08090B] whitespace-nowrap"
+            className="rounded-3xl bg-[var(--surface)] !text-[var(--foreground)] border border-[var(--border-strong)] px-5 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:!text-[var(--accent-foreground)] whitespace-nowrap"
           >
             {t.nav.cta}
           </a>
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <LanguageSwitcher />
           <MobileMenu />
         </div>

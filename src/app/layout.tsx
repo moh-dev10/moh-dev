@@ -4,10 +4,11 @@ import {
   Inter_Tight,
   JetBrains_Mono,
   Instrument_Serif,
-  Cairo,
+  IBM_Plex_Sans_Arabic,
 } from "next/font/google";
 
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import PageShell from "@/components/ui/PageShell";
 import StructuredData from "@/components/seo/StructuredData";
 
@@ -39,9 +40,10 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const cairo = Cairo({
-  variable: "--font-cairo",
+const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic",
   subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -55,7 +57,7 @@ const siteUrl =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#08090B" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F8" },
     { media: "(prefers-color-scheme: dark)", color: "#08090B" },
   ],
   width: "device-width",
@@ -105,7 +107,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -113,13 +114,6 @@ export const metadata: Metadata = {
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
     shortcut: ["/favicon.ico"],
-    other: [
-      {
-        rel: "mask-icon",
-        url: "/favicon.svg",
-        color: "#C5C7CC",
-      },
-    ],
   },
   manifest: "/site.webmanifest",
   openGraph: {
@@ -161,19 +155,27 @@ export const metadata: Metadata = {
   },
 };
 
+const themeAndLanguageBootstrapScript = `(function(){try{var t=localStorage.getItem('portfolio_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}var r=document.documentElement;r.setAttribute('data-theme',t);r.classList.remove('dark','light');r.classList.add(t);r.style.colorScheme=t;var l=localStorage.getItem('portfolio_lang');if(l==='ar'||l==='fr'||l==='en'){r.lang=l;r.dir=l==='ar'?'rtl':'ltr';}}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${interTight.variable} ${jetBrainsMono.variable} ${instrumentSerif.variable} ${cairo.variable}`}
+      className={`${inter.variable} ${interTight.variable} ${jetBrainsMono.variable} ${instrumentSerif.variable} ${ibmPlexSansArabic.variable}`}
+      suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: themeAndLanguageBootstrapScript }}
+        />
         <StructuredData />
       </head>
       <body>
-        <LanguageProvider>
-          <PageShell>{children}</PageShell>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <PageShell>{children}</PageShell>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

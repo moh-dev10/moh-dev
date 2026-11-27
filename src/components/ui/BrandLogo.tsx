@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
 
 interface BrandLogoProps {
   variant?: "full" | "text" | "mark";
@@ -9,16 +9,25 @@ interface BrandLogoProps {
   className?: string;
 }
 
+const OFFICIAL_LOGO_PATH =
+  "/assets/aistudio/file_0000000092e481f4867877fc2b248ce2_4c988e81.png";
+
 export default function BrandLogo({
   variant = "full",
   size = "md",
   inverted = false,
   className = "",
 }: BrandLogoProps) {
-  const markDimensions = {
-    sm: "h-7 w-7 text-xs rounded-lg",
-    md: "h-8 w-8 text-sm rounded-xl",
-    lg: "h-10 w-10 text-base rounded-xl",
+  const markSizeClass = {
+    sm: "h-8 w-8",
+    md: "h-9 w-9",
+    lg: "h-11 w-11",
+  }[size];
+
+  const markPx = {
+    sm: 32,
+    md: 36,
+    lg: 44,
   }[size];
 
   const textDimensions = {
@@ -27,29 +36,35 @@ export default function BrandLogo({
     lg: "text-2xl",
   }[size];
 
-  const textColor = inverted ? "text-[var(--accent-foreground)]" : "text-[var(--foreground)]";
+  const textColor = inverted
+    ? "text-[var(--accent-foreground)]"
+    : "text-[var(--foreground)]";
 
   return (
     <span
       className={`inline-flex items-center gap-2.5 font-heading font-bold tracking-tight select-none ${className}`}
       dir="ltr"
     >
-      {/* Monogram squircle icon mark */}
       {variant !== "text" && (
         <span
-          className={`flex shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--surface)] font-extrabold text-[var(--foreground)] ${markDimensions}`}
-          aria-hidden="true"
+          className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--border-strong)] bg-[#08090B] shadow-xs ${markSizeClass}`}
         >
-          <span className="relative flex items-center">
-            <span>M</span>
-            <span className="text-[var(--accent)] text-[0.9em] leading-none">.</span>
-          </span>
+          <Image
+            src={OFFICIAL_LOGO_PATH}
+            alt="Moh Dev official emblem"
+            width={markPx}
+            height={markPx}
+            priority
+            className="h-full w-full object-cover"
+            referrerPolicy="no-referrer"
+          />
         </span>
       )}
 
-      {/* Wordmark */}
       {variant !== "mark" && (
-        <span className={`${textDimensions} ${textColor} leading-none font-extrabold`}>
+        <span
+          className={`${textDimensions} ${textColor} leading-none font-extrabold`}
+        >
           Moh<span className="text-[var(--accent)]">.</span>Dev
         </span>
       )}
