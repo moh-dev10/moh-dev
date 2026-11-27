@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from "react";
 import {
   Language,
+  TranslationContent,
   translations,
   localizedProjects,
   localizedServices,
@@ -18,7 +19,7 @@ interface LanguageContextType {
   isRTL: boolean;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
-  t: typeof translations.en;
+  t: TranslationContent;
   projects: ProjectTranslation[];
   services: ServiceTranslation[];
   skillGroups: SkillGroupTranslation[];
@@ -26,11 +27,17 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const LANGUAGE_ORDER: Language[] = ["en", "fr", "ar"];
+
+function isValidLanguage(value: string | null): value is Language {
+  return value === "en" || value === "fr" || value === "ar";
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("portfolio_lang") as Language | null;
-      if (saved === "ar" || saved === "en") {
+      const saved = localStorage.getItem("portfolio_lang");
+      if (isValidLanguage(saved)) {
         return saved;
       }
     }
@@ -56,7 +63,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const toggleLanguage = useCallback(() => {
     setLanguageState((prev) => {
-      const next = prev === "en" ? "ar" : "en";
+      const nextIndex = (LANGUAGE_ORDER.indexOf(prev) + 1) % LANGUAGE_ORDER.length;
+      const next = LANGUAGE_ORDER[nextIndex];
       if (typeof window !== "undefined") {
         localStorage.setItem("portfolio_lang", next);
       }

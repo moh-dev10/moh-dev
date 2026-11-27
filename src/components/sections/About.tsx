@@ -20,7 +20,7 @@ export default function About() {
             <div className="relative min-h-[420px] h-full overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-muted)]">
               <Image
                 src="/moha.webp"
-                alt={isRTL ? "محمد — مطور ويب Full-Stack" : "Mohamed — Full-Stack Web Developer"}
+                alt={t.about.imageAlt}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
                 className="absolute inset-0 h-full w-full object-cover"

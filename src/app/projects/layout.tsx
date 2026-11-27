@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: "/projects",
     languages: {
       en: "/projects?lang=en",
+      fr: "/projects?lang=fr",
       ar: "/projects?lang=ar",
     },
   },

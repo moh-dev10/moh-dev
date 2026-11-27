@@ -6,7 +6,7 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
-  const { isRTL, t } = useLanguage();
+  const { t } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -49,7 +49,7 @@ export default function Footer() {
             href="#hero"
             onClick={handleScrollToTop}
             className="shrink-0 transition-opacity hover:opacity-85"
-            aria-label="Moh.Dev - Back to top"
+            aria-label={t.nav.backToTop}
           >
             <BrandLogo variant="full" size="sm" />
           </a>
@@ -57,9 +57,7 @@ export default function Footer() {
           <span className="hidden sm:inline text-[var(--border-strong)]">|</span>
 
           <p className="font-mono text-xs text-[var(--text-secondary)]">
-            {isRTL
-              ? "© 2026 محمد حدو (Moh Dev). جميع الحقوق محفوظة."
-              : "© 2026 Mohamed Hadou (Moh Dev). All rights reserved."}
+            {t.footer.copyright}
           </p>
         </div>
 
@@ -80,7 +78,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={handleScrollToTop}
-            aria-label={isRTL ? "الرجوع إلى أعلى الصفحة" : "Scroll to top"}
+            aria-label={t.footer.scrollToTop}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--accent)] transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#08090B]"
           >
             <ArrowUp size={15} />

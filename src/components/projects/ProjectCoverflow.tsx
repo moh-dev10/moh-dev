@@ -20,7 +20,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
   const [isTabVisible, setIsTabVisible] = useState(true);
 
   const shouldReduceMotion = useReducedMotion();
-  const { isRTL } = useLanguage();
+  const { isRTL, t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const inactivityTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -272,7 +272,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
       onMouseLeave={() => setIsHovered(false)}
       role="region"
       aria-roledescription="carousel"
-      aria-label="3D Coverflow Featured Projects"
+      aria-label={t.work.carouselAriaLabel}
       className="relative w-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 rounded-3xl select-none"
     >
       {/* 3D Stage Container */}
@@ -299,7 +299,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
         <button
           type="button"
           onClick={() => handleManualPaginate(-1)}
-          aria-label={isRTL ? "المشروع التالي" : "Previous project"}
+          aria-label={t.work.previousProject}
           className="
             hidden md:flex absolute start-3 lg:start-6 top-1/2 -translate-y-1/2 z-35
             h-11 w-11 items-center justify-center rounded-full
@@ -315,7 +315,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
         <button
           type="button"
           onClick={() => handleManualPaginate(1)}
-          aria-label={isRTL ? "المشروع السابق" : "Next project"}
+          aria-label={t.work.nextProject}
           className="
             hidden md:flex absolute end-3 lg:end-6 top-1/2 -translate-y-1/2 z-35
             h-11 w-11 items-center justify-center rounded-full
@@ -478,7 +478,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                               focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent
                             "
                           >
-                            <span>{isRTL ? "دراسة الحالة" : "Case Study"}</span>
+                            <span>{t.work.caseStudy}</span>
                           </Link>
                         )}
                         {project.liveUrl ? (
@@ -501,7 +501,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                               focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent
                             "
                           >
-                            <span>{isRTL ? "معاينة حية" : "Live Demo"}</span>
+                            <span>{t.work.liveDemo}</span>
                             <ExternalLink
                               aria-hidden="true"
                               size={13}
@@ -527,7 +527,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                             "
                           >
                             <Lock size={12} className="text-accent" />
-                            <span>{isRTL ? "مشروع خاص" : "Private Project"}</span>
+                            <span>{t.work.privateProjectBadge}</span>
                           </Link>
                         ) : null}
                       </div>
@@ -619,13 +619,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
               aria-hidden="true"
             />
             <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase tracking-wider hidden sm:inline">
-              {isAutoplayActive
-                ? isRTL
-                  ? "تلقائي"
-                  : "Auto"
-                : isRTL
-                ? "موقّف"
-                : "Paused"}
+              {isAutoplayActive ? t.work.auto : t.work.paused}
             </span>
           </div>
 
@@ -650,24 +644,8 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
                 return next;
               });
             }}
-            aria-label={
-              isPlaying
-                ? isRTL
-                  ? "إيقاف التشغيل التلقائي"
-                  : "Pause autoplay"
-                : isRTL
-                ? "تشغيل تلقائي"
-                : "Start autoplay"
-            }
-            title={
-              isPlaying
-                ? isRTL
-                  ? "إيقاف التشغيل التلقائي"
-                  : "Pause autoplay"
-                : isRTL
-                ? "تشغيل تلقائي"
-                : "Start autoplay"
-            }
+            aria-label={isPlaying ? t.work.pauseAutoplay : t.work.startAutoplay}
+            title={isPlaying ? t.work.pauseAutoplay : t.work.startAutoplay}
             className="
               flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full
               border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]
@@ -688,7 +666,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
             <button
               type="button"
               onClick={() => handleManualPaginate(-1)}
-              aria-label={isRTL ? "المشروع التالي" : "Previous project"}
+              aria-label={t.work.previousProject}
               className="
                 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full
                 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]
@@ -703,7 +681,7 @@ export default function ProjectCoverflow({ projects }: ProjectCoverflowProps) {
             <button
               type="button"
               onClick={() => handleManualPaginate(1)}
-              aria-label={isRTL ? "المشروع السابق" : "Next project"}
+              aria-label={t.work.nextProject}
               className="
                 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full
                 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)]

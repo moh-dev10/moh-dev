@@ -1,4 +1,4 @@
-export type Language = "en" | "ar";
+export type Language = "en" | "fr" | "ar";
 
 export interface ProjectTranslation {
   slug: string;
@@ -29,7 +29,181 @@ export interface SkillGroupTranslation {
   skills: string[];
 }
 
-export const translations = {
+export interface TranslationContent {
+  nav: {
+    work: string;
+    services: string;
+    about: string;
+    process: string;
+    stack: string;
+    contact: string;
+    cta: string;
+    mobileCta: string;
+    openMenu: string;
+    closeMenu: string;
+    languageLabel: string;
+    backToTop: string;
+  };
+  footer: {
+    copyright: string;
+    scrollToTop: string;
+  };
+  hero: {
+    availableBadge: string;
+    roleBadge: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    repliesTime: string;
+    languages: string;
+    stats: { label: string; value: string }[];
+    visual: {
+      role: string;
+      online: string;
+      location: string;
+      codeFocus: string;
+      codeArch: string;
+      codePerf: string;
+      buildReady: string;
+      more: string;
+      conversionTitle: string;
+      conversionSub: string;
+      engineeringTitle: string;
+      scaleTitle: string;
+    };
+  };
+  whyHireMe: {
+    eyebrow: string;
+    titleLine1: string;
+    titleLine2: string;
+    titleHighlight: string;
+    leadText: string;
+    leadQuestion: string;
+    subText: string;
+    reasons: { title: string; description: string }[];
+  };
+  work: {
+    eyebrow: string;
+    titleLine1: string;
+    titleHighlight: string;
+    leadText: string;
+    viewAll: string;
+    caseStudy: string;
+    liveDemo: string;
+    keyFeature: string;
+    privateProject: string;
+    privateProjectBadge: string;
+    auto: string;
+    paused: string;
+    pauseAutoplay: string;
+    startAutoplay: string;
+    previousProject: string;
+    nextProject: string;
+    carouselAriaLabel: string;
+  };
+  services: {
+    eyebrow: string;
+    titleLine1: string;
+    titleHighlight: string;
+    detailedPricing: string;
+  };
+  about: {
+    eyebrow: string;
+    titleLine1: string;
+    titleHighlight: string;
+    imageAlt: string;
+    p1: string;
+    p2: string;
+    principles: { label: string; desc: string }[];
+  };
+  process: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    steps: { number: string; title: string; description: string }[];
+  };
+  stack: {
+    eyebrow: string;
+    titleLine1: string;
+    titleHighlight: string;
+    leadText: string;
+  };
+  contact: {
+    eyebrow: string;
+    titleLine1: string;
+    titleHighlight: string;
+    leadText: string;
+    whatsappCta: string;
+    whatsappUrl: string;
+    emailLabel: string;
+    locationLabel: string;
+    locationValue: string;
+    socialLabel: string;
+  };
+  projectsPage: {
+    eyebrow: string;
+    titleLine1: string;
+    titleHighlight: string;
+    titleSuffix: string;
+    leadText: string;
+    countSuffix: string;
+    filterAll: string;
+    filterEcommerce: string;
+    filterBusinessSystems: string;
+    filterWebApplications: string;
+    filterEducation: string;
+    filterPortfolio: string;
+    noProjectsTitle: string;
+    noProjectsDesc: string;
+    resetFilter: string;
+    filterAriaLabel: string;
+    ctaEyebrow: string;
+    ctaTitleLine1: string;
+    ctaTitleHighlight: string;
+    ctaButton: string;
+  };
+  caseStudy: {
+    backToAll: string;
+    visitLive: string;
+    exploreCaseStudy: string;
+    heroCaption: string;
+    productionVerified: string;
+    sectionOverview: string;
+    overviewTitle: string;
+    primaryObjective: string;
+    targetAudience: string;
+    technicalSpecs: string;
+    systemVersion: string;
+    sectionChallenge: string;
+    sectionSolution: string;
+    sectionArchitecture: string;
+    keyDecisions: string;
+    sectionFeatures: string;
+    featuresTitle: string;
+    featuresSubtitle: string;
+    statusTarget: string;
+    statusCompleted: string;
+    sectionProcess: string;
+    processTitle: string;
+    processSubtitle: string;
+    sectionShowcase: string;
+    nextProject: string;
+    allProjects: string;
+    viewProject: string;
+    returnToAll: string;
+  };
+  notFound: {
+    badge: string;
+    title: string;
+    description: string;
+    allProjects: string;
+    returnHome: string;
+  };
+}
+
+export const translations: Record<Language, TranslationContent> = {
   en: {
     nav: {
       work: "Work",
@@ -38,150 +212,185 @@ export const translations = {
       process: "Process",
       stack: "Stack",
       contact: "Contact",
-      cta: "Let's work together →",
-      mobileCta: "Let's work together",
+      cta: "Let's talk →",
+      mobileCta: "Let's talk about your project",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      languageLabel: "Language",
+      backToTop: "Moh Dev - Back to top",
+    },
+    footer: {
+      copyright: "© 2026 Mohamed Hadou (Moh Dev). All rights reserved.",
+      scrollToTop: "Scroll to top",
     },
     hero: {
       availableBadge: "Available for new projects",
-      roleBadge: "Full-Stack Developer — DZ / Remote",
+      roleBadge: "Full-Stack Developer — Algeria / Remote",
       titlePrefix: "I build websites that turn visitors into",
-      titleHighlight: "customers",
-      description: "I'm Mohamed — a Full-Stack Web Developer building modern websites, eCommerce platforms, and custom web solutions with a focus on clean architecture, maintainable code, and real business needs.",
-      ctaPrimary: "Let's work together",
-      ctaSecondary: "View my work",
+      titleHighlight: "clients",
+      description:
+        "I'm Mohamed, an independent Full-Stack web developer based in Algeria. I build fast websites, online stores, and custom web applications designed around your customers — clear, reliable, and easy to run.",
+      ctaPrimary: "Start a project",
+      ctaSecondary: "See my work",
       repliesTime: "Replies within 24h",
-      languages: "FR · AR · EN",
+      languages: "EN · FR · الدارجة",
       stats: [
-        { label: "Projects completed", value: "8+" },
-        { label: "Service tracks", value: "6" },
+        { label: "Projects shipped", value: "8+" },
+        { label: "Core services", value: "6" },
         { label: "Max response", value: "24h" },
       ],
       visual: {
-        online: "Online",
+        role: "Full-Stack Web Developer",
+        online: "Available",
         location: "Algeria · Remote",
-        codeFocus: '"business results"',
+        codeFocus: '"real clients"',
         codeArch: '"maintainable"',
-        codePerf: '"optimized"',
+        codePerf: '"4G-ready"',
         buildReady: "Production build ready",
         more: "+ more",
-        conversionTitle: "Conversion-first",
-        conversionSub: "design & code",
+        conversionTitle: "Built for action",
+        conversionSub: "clear offers & flow",
         engineeringTitle: "Engineering",
-        scaleTitle: "Built to scale",
+        scaleTitle: "Built to last",
       },
     },
     whyHireMe: {
-      eyebrow: "Why businesses hire me",
-      titleLine1: "Not just a website.",
+      eyebrow: "Why businesses work with me",
+      titleLine1: "More than a website.",
       titleLine2: "A tool built to",
-      titleHighlight: "bring business.",
-      leadText: "Good-looking websites aren't enough. I build with one question:",
+      titleHighlight: "bring real business.",
+      leadText: "A good-looking site isn't enough on its own. Every page I build answers one simple question:",
       leadQuestion: "will this help you get contacted, booked, or paid?",
-      subText: "Speed, clarity, strong CTAs, WhatsApp, checkout, and SEO — built around your business.",
+      subText:
+        "Fast loading on mobile, clear calls to action, WhatsApp integration, cash-on-delivery checkout, and solid SEO — tailored to how people actually buy.",
       reasons: [
         {
-          title: "Built to convert",
-          description: "Clear offers, strong CTAs, and contact options placed where customers are ready to act.",
+          title: "Structured to convert",
+          description:
+            "Clear offers, honest messaging, and contact or order buttons placed right where visitors are ready to act.",
         },
         {
           title: "Fast on real phones",
-          description: "Optimized for mobile users, including 4G connections and lower-end devices.",
+          description:
+            "Built to load quickly on everyday smartphones and standard 4G connections, without heavy scripts slowing things down.",
         },
         {
-          title: "Easy to manage",
-          description: "WordPress/WooCommerce or clean custom code — structured so the business can maintain and extend it.",
+          title: "Simple to manage",
+          description:
+            "Whether on WordPress/WooCommerce or custom code, your team can update products, prices, and orders without hassle.",
         },
         {
-          title: "Direct & honest",
-          description: "You talk directly to the person building your project. Clear scope, realistic timelines, and no unnecessary jargon.",
+          title: "Direct communication",
+          description:
+            "You work straight with the developer building your project. Clear scope, realistic timelines, and no agency runaround.",
         },
       ],
     },
     work: {
-      eyebrow: "Work",
+      eyebrow: "Selected Work",
       titleLine1: "Real projects.",
-      titleHighlight: "Real business value.",
-      leadText: "No tutorial clones. Every project below solves a real business problem.",
-      viewAll: "View all work",
-      caseStudy: "Case study",
-      liveDemo: "Live demo",
-      keyFeature: "Key feature",
+      titleHighlight: "Built for real businesses.",
+      leadText:
+        "No filler templates or demo clones. Every project below solves a concrete operational or sales need.",
+      viewAll: "View all projects",
+      caseStudy: "Case Study",
+      liveDemo: "Live Site",
+      keyFeature: "Key highlight",
+      privateProject: "Private Personal Project",
+      privateProjectBadge: "Private Project",
+      auto: "Auto",
+      paused: "Paused",
+      pauseAutoplay: "Pause autoplay",
+      startAutoplay: "Start autoplay",
+      previousProject: "Previous project",
+      nextProject: "Next project",
+      carouselAriaLabel: "Featured projects showcase",
     },
     services: {
       eyebrow: "Services",
       titleLine1: "What I can build",
       titleHighlight: "for your business.",
-      detailedPricing: "Detailed Pricing",
+      detailedPricing: "Starting rates",
     },
     about: {
-      eyebrow: "About",
-      titleLine1: "A developer with a",
-      titleHighlight: "business mindset.",
-      p1: "I'm Mohamed, a young Full-Stack Web Developer based in Algeria. I'm actively growing toward full-stack engineering — while already shipping real websites and stores for real clients.",
-      p2: "My focus isn't just writing code. It's understanding your customers, your sales process, and building a website that actually helps: more inquiries, easier ordering, stronger credibility.",
+      eyebrow: "About Me",
+      titleLine1: "A developer who thinks about",
+      titleHighlight: "your business first.",
+      imageAlt: "Mohamed — Full-Stack Web Developer",
+      p1: "I'm Mohamed, an independent Full-Stack web developer based in Algeria. I'm continuously sharpening my full-stack engineering skills while delivering real websites, online stores, and business tools for clients on the ground.",
+      p2: "Writing code is only half the job. I take the time to understand your customers, your delivery or sales workflow, and what holds people back from ordering — so the site actually brings more inquiries and smoother sales.",
       principles: [
-        { label: "Business-oriented", desc: "Every feature tied to ROI." },
-        { label: "UI/UX care", desc: "Clean, premium interfaces." },
-        { label: "Clean, maintainable code", desc: "Built to scale & handover." },
-        { label: "Always learning", desc: "Next.js, Node, PostgreSQL." },
+        { label: "Business-focused", desc: "Every feature serves a clear goal." },
+        { label: "Clean UI & UX", desc: "Readable, structured, mobile-first." },
+        { label: "Maintainable code", desc: "Easy to extend and hand over." },
+        { label: "Modern stack", desc: "Next.js, Node.js, PostgreSQL." },
       ],
     },
     process: {
-      eyebrow: "MY PROCESS",
-      title: "From idea to launch.",
-      subtitle: "A clear and structured process to turn your idea into a reliable, polished digital product.",
+      eyebrow: "How I Work",
+      title: "From first call to launch.",
+      subtitle: "A straightforward process so you always know what is being built and when it goes live.",
       steps: [
         {
           number: "01",
-          title: "Discover",
-          description: "Understand the business, goals, audience, and requirements before writing a line of code.",
+          title: "Understand",
+          description:
+            "We discuss your business, your customers, and what the website needs to accomplish before any design or code starts.",
         },
         {
           number: "02",
           title: "Plan",
-          description: "Define the structure, features, user flow, and technical approach for the project.",
+          description:
+            "I map out the pages, key features, order or contact flow, and the best technical stack for your budget.",
         },
         {
           number: "03",
           title: "Build",
-          description: "Design and develop the website or application with clean, scalable, and maintainable code.",
+          description:
+            "I design and develop the site or application with clean, responsive, and dependable code.",
         },
         {
           number: "04",
-          title: "Refine",
-          description: "Test, optimize, and polish the experience across different devices and interactions.",
+          title: "Test & Refine",
+          description:
+            "Everything is tested across phones, tablets, and real connections to make sure forms, orders, and speeds are solid.",
         },
         {
           number: "05",
-          title: "Launch",
-          description: "Deploy the project, make sure everything is ready, and prepare it for real users.",
+          title: "Launch & Handover",
+          description:
+            "We put your project online, connect tracking or domains, and walk you through managing it day to day.",
         },
       ],
     },
     stack: {
-      eyebrow: "Technical Skills",
-      titleLine1: "Tools I use to",
-      titleHighlight: "build things.",
-      leadText: "A practical stack built around modern web development, full-stack applications, and eCommerce.",
+      eyebrow: "Tech Stack",
+      titleLine1: "Tools I rely on",
+      titleHighlight: "every day.",
+      leadText:
+        "A practical stack focused on modern web applications, reliable backends, and local e-commerce workflows.",
     },
     contact: {
-      eyebrow: "GET IN TOUCH",
+      eyebrow: "Get in Touch",
       titleLine1: "Have a project in mind?",
-      titleHighlight: "Let's build it.",
-      leadText: "Whether you need a modern website, eCommerce platform, custom WordPress solution, or web application, let's talk about what you're building.",
-      whatsappCta: "Start a conversation",
-      whatsappUrl: "https://wa.me/213794298501?text=Hello%20Moh%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project.",
+      titleHighlight: "Let's build it properly.",
+      leadText:
+        "Need a business website, a cash-on-delivery online store, a custom WordPress system, or a dedicated web app? Send a message and let's discuss what fits best.",
+      whatsappCta: "Message me on WhatsApp",
+      whatsappUrl:
+        "https://wa.me/213794298501?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
       emailLabel: "EMAIL",
       locationLabel: "BASED IN",
-      locationValue: "Algeria · Available remotely",
+      locationValue: "Algeria · Available locally & remotely",
       socialLabel: "SOCIAL",
     },
     projectsPage: {
       eyebrow: "Projects",
-      titleLine1: "Projects that",
+      titleLine1: "Work that",
       titleHighlight: "shipped",
-      titleSuffix: "& sell",
-      leadText: "A collection of websites, eCommerce stores, and web applications built to solve real business and product problems.",
+      titleSuffix: "& delivers",
+      leadText:
+        "Websites, online stores, and custom web applications built for real businesses, teams, and day-to-day operations.",
       countSuffix: "Projects",
       filterAll: "All Projects",
       filterEcommerce: "E-Commerce",
@@ -190,182 +399,540 @@ export const translations = {
       filterEducation: "Education / LMS",
       filterPortfolio: "Portfolio",
       noProjectsTitle: "No projects found",
-      noProjectsDesc: "There are no projects matching this category right now.",
+      noProjectsDesc: "No projects match this category right now.",
       resetFilter: "Show all projects",
       filterAriaLabel: "Filter projects by category",
-      ctaEyebrow: "Have a project in mind?",
+      ctaEyebrow: "Ready to start?",
       ctaTitleLine1: "Let's build something",
-      ctaTitleHighlight: "that matters.",
+      ctaTitleHighlight: "useful for your business.",
       ctaButton: "Start a conversation",
     },
+    caseStudy: {
+      backToAll: "Back to all projects",
+      visitLive: "Visit Live Platform",
+      exploreCaseStudy: "Explore Case Study",
+      heroCaption: "DARNA Architecture: Management Dashboard & Responsive Surfaces",
+      productionVerified: "Production Verified",
+      sectionOverview: "Section B • Overview",
+      overviewTitle: "System Purpose & Target Audience",
+      primaryObjective: "Primary Objective",
+      targetAudience: "Target Audience & Users",
+      technicalSpecs: "Technical Specifications",
+      systemVersion: "SYSTEM V1.0",
+      sectionChallenge: "Section C • The Challenge",
+      sectionSolution: "Section D • The Solution",
+      sectionArchitecture: "Section E • Technical Architecture",
+      keyDecisions: "Key Architectural Decisions & Trade-Offs",
+      sectionFeatures: "Section F • Key Features & Status",
+      featuresTitle: "Key Architectural Features & Readiness",
+      featuresSubtitle:
+        "A transparent breakdown of system capabilities, distinguishing completed production features from architectural targets.",
+      statusTarget: "Architectural Target",
+      statusCompleted: "Completed in Production",
+      sectionProcess: "Section G • Engineering Process",
+      processTitle: "Engineering & Delivery Roadmap",
+      processSubtitle:
+        "The step-by-step process used to turn local operational requirements into a reliable production system.",
+      sectionShowcase: "Section H • Visual Showcase",
+      nextProject: "Next Project",
+      allProjects: "All Projects",
+      viewProject: "View Project",
+      returnToAll: "Return to all projects",
+    },
+    notFound: {
+      badge: "404 — Not Found",
+      title: "Page or Project Not Found",
+      description: "The page or case study you are looking for doesn't exist or may have been moved.",
+      allProjects: "All Projects",
+      returnHome: "Back Home",
+    },
   },
+
+  fr: {
+    nav: {
+      work: "Projets",
+      services: "Services",
+      about: "À propos",
+      process: "Méthode",
+      stack: "Technologies",
+      contact: "Contact",
+      cta: "Discutons-en →",
+      mobileCta: "Parler de votre projet",
+      openMenu: "Ouvrir le menu",
+      closeMenu: "Fermer le menu",
+      languageLabel: "Langue",
+      backToTop: "Moh Dev - Haut de page",
+    },
+    footer: {
+      copyright: "© 2026 Mohamed Hadou (Moh Dev). Tous droits réservés.",
+      scrollToTop: "Haut de page",
+    },
+    hero: {
+      availableBadge: "Disponible pour nouveaux projets",
+      roleBadge: "Développeur Full-Stack — Algérie / À distance",
+      titlePrefix: "Je crée des sites web qui transforment vos visiteurs en",
+      titleHighlight: "clients",
+      description:
+        "Je suis Mohamed, développeur web Full-Stack basé en Algérie. Je conçois des sites professionnels, des boutiques en ligne et des applications sur mesure — rapides, claires et pensées pour soutenir concrètement votre activité.",
+      ctaPrimary: "Lancer un projet",
+      ctaSecondary: "Voir mes réalisations",
+      repliesTime: "Réponse sous 24h",
+      languages: "FR · EN · الدارجة",
+      stats: [
+        { label: "Projets livrés", value: "8+" },
+        { label: "Pôles de services", value: "6" },
+        { label: "Délai de réponse", value: "24h" },
+      ],
+      visual: {
+        role: "Développeur Web Full-Stack",
+        online: "Disponible",
+        location: "Algérie · À distance",
+        codeFocus: '"clients réels"',
+        codeArch: '"maintenable"',
+        codePerf: '"optimisé 4G"',
+        buildReady: "Prêt pour la production",
+        more: "+ autres",
+        conversionTitle: "Orienté action",
+        conversionSub: "parcours & clarté",
+        engineeringTitle: "Architecture",
+        scaleTitle: "Conçu pour durer",
+      },
+    },
+    whyHireMe: {
+      eyebrow: "Pourquoi travailler avec moi",
+      titleLine1: "Plus qu'une vitrine.",
+      titleLine2: "Un outil conçu pour",
+      titleHighlight: "développer vos ventes.",
+      leadText: "Un beau design ne suffit pas. Chaque page que je développe répond à une question précise :",
+      leadQuestion: "est-ce que ce site va vous apporter des appels, des réservations ou des commandes ?",
+      subText:
+        "Chargement rapide sur mobile, boutons d'action visibles, contact WhatsApp, paiement à la livraison (COD) et référencement naturel — adaptés au marché algérien.",
+      reasons: [
+        {
+          title: "Pensé pour convaincre",
+          description:
+            "Des offres lisibles, un discours direct et des points de contact placés là où vos clients décident d'agir.",
+        },
+        {
+          title: "Rapide sur mobile et 4G",
+          description:
+            "Optimisé pour les smartphones courants et les connexions 4G locales, afin qu'aucun visiteur ne quitte la page par lenteur.",
+        },
+        {
+          title: "Facile à gérer au quotidien",
+          description:
+            "Sous WordPress/WooCommerce ou en développement sur mesure, vous gérez vos produits, tarifs et commandes en toute autonomie.",
+        },
+        {
+          title: "Échange direct et transparent",
+          description:
+            "Vous discutez directement avec la personne qui code votre projet. Périmètre clair, délais réalistes et zéro intermédiaire.",
+        },
+      ],
+    },
+    work: {
+      eyebrow: "Réalisations",
+      titleLine1: "Des projets concrets.",
+      titleHighlight: "Une vraie valeur métier.",
+      leadText:
+        "Aucun modèle générique. Chaque réalisation ci-dessous répond à un besoin réel de vente, de gestion ou de visibilité.",
+      viewAll: "Voir tous les projets",
+      caseStudy: "Étude de cas",
+      liveDemo: "Voir le site",
+      keyFeature: "Point fort",
+      privateProject: "Projet personnel privé",
+      privateProjectBadge: "Projet privé",
+      auto: "Auto",
+      paused: "En pause",
+      pauseAutoplay: "Mettre en pause",
+      startAutoplay: "Reprendre le défilement",
+      previousProject: "Projet précédent",
+      nextProject: "Projet suivant",
+      carouselAriaLabel: "Carrousel des projets principaux",
+    },
+    services: {
+      eyebrow: "Services",
+      titleLine1: "Ce que je peux réaliser",
+      titleHighlight: "pour votre entreprise.",
+      detailedPricing: "Tarifs indicatifs",
+    },
+    about: {
+      eyebrow: "À propos",
+      titleLine1: "Un développeur avec une vraie",
+      titleHighlight: "vision commerciale.",
+      imageAlt: "Mohamed — Développeur Web Full-Stack",
+      p1: "Je suis Mohamed, développeur web Full-Stack indépendant en Algérie. Je perfectionne continuellement mon expertise technique tout en accompagnant des entreprises et commerçants locaux avec des sites et boutiques opérationnels.",
+      p2: "Mon rôle ne s'arrête pas au code. Je cherche d'abord à comprendre vos clients, votre organisation et votre façon de vendre, afin de livrer une plateforme qui génère plus de demandes et simplifie vos commandes.",
+      principles: [
+        { label: "Orienté résultats", desc: "Chaque choix technique sert votre activité." },
+        { label: "Soin UI/UX", desc: "Des interfaces claires, modernes et lisibles." },
+        { label: "Code propre", desc: "Structuré pour évoluer sereinement." },
+        { label: "Stack moderne", desc: "Next.js, Node.js, PostgreSQL." },
+      ],
+    },
+    process: {
+      eyebrow: "Méthode de travail",
+      title: "De l'idée jusqu'à la mise en ligne.",
+      subtitle: "Un déroulement clair par étapes pour transformer votre besoin en un outil fiable et prêt à servir vos clients.",
+      steps: [
+        {
+          number: "01",
+          title: "Analyse",
+          description:
+            "Échange sur votre activité, vos clients cibles et vos objectifs avant de rédiger la moindre ligne de code.",
+        },
+        {
+          number: "02",
+          title: "Architecture",
+          description:
+            "Définition de l'arborescence, des fonctionnalités clés, du parcours client et des choix techniques adaptés.",
+        },
+        {
+          number: "03",
+          title: "Développement",
+          description:
+            "Conception et programmation de votre site ou application avec un code propre, réactif et durable.",
+        },
+        {
+          number: "04",
+          title: "Tests & Ajustements",
+          description:
+            "Vérification complète sur mobile, tablette et ordinateur pour garantir fluidité, vitesse et fiabilité.",
+        },
+        {
+          number: "05",
+          title: "Mise en ligne",
+          description:
+            "Déploiement final, configuration du nom de domaine et prise en main pour une utilisation immédiate.",
+        },
+      ],
+    },
+    stack: {
+      eyebrow: "Compétences Techniques",
+      titleLine1: "Les outils que j'utilise",
+      titleHighlight: "au quotidien.",
+      leadText:
+        "Une stack éprouvée autour du développement web moderne, des applications sur mesure et du e-commerce.",
+    },
+    contact: {
+      eyebrow: "Contact",
+      titleLine1: "Un projet en tête ?",
+      titleHighlight: "Construisons-le ensemble.",
+      leadText:
+        "Que vous ayez besoin d'un site vitrine crédible, d'une boutique en ligne avec paiement à la livraison, d'une solution WordPress sur mesure ou d'une application web, discutons de vos besoins.",
+      whatsappCta: "Échanger sur WhatsApp",
+      whatsappUrl:
+        "https://wa.me/213794298501?text=Bonjour%20Mohamed%2C%20j%27ai%20consult%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d%27un%20projet.",
+      emailLabel: "E-MAIL",
+      locationLabel: "LOCALISATION",
+      locationValue: "Algérie · Disponible sur place et à distance",
+      socialLabel: "RÉSEAUX",
+    },
+    projectsPage: {
+      eyebrow: "Projets",
+      titleLine1: "Des réalisations",
+      titleHighlight: "livrées",
+      titleSuffix: "& actives",
+      leadText:
+        "Une sélection de sites web, boutiques e-commerce et applications métier développés pour répondre à des besoins réels.",
+      countSuffix: "Projets",
+      filterAll: "Tous les projets",
+      filterEcommerce: "E-commerce",
+      filterBusinessSystems: "Systèmes métier",
+      filterWebApplications: "Applications web",
+      filterEducation: "Éducation / LMS",
+      filterPortfolio: "Portfolio",
+      noProjectsTitle: "Aucun projet trouvé",
+      noProjectsDesc: "Aucun projet ne correspond à cette catégorie pour le moment.",
+      resetFilter: "Afficher tous les projets",
+      filterAriaLabel: "Filtrer les projets par catégorie",
+      ctaEyebrow: "Vous avez un projet ?",
+      ctaTitleLine1: "Créons une solution",
+      ctaTitleHighlight: "qui fait avancer votre activité.",
+      ctaButton: "Démarrer la discussion",
+    },
+    caseStudy: {
+      backToAll: "Retour aux projets",
+      visitLive: "Visiter le site en ligne",
+      exploreCaseStudy: "Découvrir l'étude de cas",
+      heroCaption: "Architecture DARNA : tableau de bord de gestion et interfaces mobiles",
+      productionVerified: "Vérifié en production",
+      sectionOverview: "Section B • Vue d'ensemble",
+      overviewTitle: "Objectif du système & public cible",
+      primaryObjective: "Objectif principal",
+      targetAudience: "Utilisateurs & marché cible",
+      technicalSpecs: "Spécifications techniques",
+      systemVersion: "SYSTÈME V1.0",
+      sectionChallenge: "Section C • Les défis",
+      sectionSolution: "Section D • La solution",
+      sectionArchitecture: "Section E • Architecture technique",
+      keyDecisions: "Choix techniques & arbitrages clés",
+      sectionFeatures: "Section F • Fonctionnalités & état",
+      featuresTitle: "Fonctionnalités principales & avancement",
+      featuresSubtitle:
+        "Présentation transparente des capacités du système, distinguant les modules en production des évolutions prévues.",
+      statusTarget: "Objectif d'architecture",
+      statusCompleted: "En production",
+      sectionProcess: "Section G • Processus d'ingénierie",
+      processTitle: "Étapes de conception et de livraison",
+      processSubtitle:
+        "La démarche suivie de l'analyse du terrain jusqu'au déploiement d'un outil fiable en production.",
+      sectionShowcase: "Section H • Aperçu visuel",
+      nextProject: "Projet suivant",
+      allProjects: "Tous les projets",
+      viewProject: "Voir le projet",
+      returnToAll: "Retour à tous les projets",
+    },
+    notFound: {
+      badge: "404 — Page introuvable",
+      title: "Page ou projet introuvable",
+      description: "La page ou l'étude de cas demandée n'existe pas ou a été déplacée.",
+      allProjects: "Tous les projets",
+      returnHome: "Retour à l'accueil",
+    },
+  },
+
   ar: {
     nav: {
       work: "الأعمال",
       services: "الخدمات",
-      about: "من أنا",
-      process: "منهجيتي",
-      stack: "المهارات",
-      contact: "تواصل معي",
-      cta: "لنبدأ مشروعك معاً ←",
-      mobileCta: "لنبدأ مشروعك معاً",
+      about: "عني",
+      process: "كيفاش نخدم",
+      stack: "التقنيات",
+      contact: "تواصل معايا",
+      cta: "نبداو مشروعك ←",
+      mobileCta: "نهدروا على مشروعك",
+      openMenu: "فتح القائمة",
+      closeMenu: "غلق القائمة",
+      languageLabel: "اللغة",
+      backToTop: "Moh Dev - الرجوع للفوق",
+    },
+    footer: {
+      copyright: "© 2026 محمد حدو (Moh Dev). كامل الحقوق محفوظة.",
+      scrollToTop: "الرجوع لأعلى الصفحة",
     },
     hero: {
-      availableBadge: "متاح للمشاريع والطلبات الجديدة",
-      roleBadge: "مطور ويب شامل (Full-Stack) — الجزائر / عن بُعد",
-      titlePrefix: "أبني مواقع إلكترونية تحوّل الزوار إلى",
-      titleHighlight: "عملاء فعليين",
-      description: "أنا محمد — مطور ويب Full-Stack، أطور مواقع عصرية، متاجر إلكترونية وحلولاً رقمية مخصصة تركز على الكود النظيف، السرعة الفائقة، وتحقيق نتائج تجارية حقيقية ترفع مبيعاتك.",
-      ctaPrimary: "لنبدأ العمل معاً",
-      ctaSecondary: "تصفح أعمالي",
-      repliesTime: "الرد خلال 24 ساعة",
-      languages: "عربية · فرنسية · إنجليزية",
+      availableBadge: "متاح لمشاريع جديدة",
+      roleBadge: "مطور ويب Full-Stack — الجزائر / عن بُعد",
+      titlePrefix: "نبني مواقع ترد الزوار",
+      titleHighlight: "زبائن حقيقيين",
+      description:
+        "أنا محمد، مطور ويب Full-Stack في الجزائر. نخدم مواقع احترافية، متاجر إلكترونية، وتطبيقات ويب مخصصة — سريعة، مضبوطة، وساهلة باش تسيّر بيها خدمتك.",
+      ctaPrimary: "ابدا مشروعك معايا",
+      ctaSecondary: "شوف أعمالي",
+      repliesTime: "نرد خلال 24 ساعة",
+      languages: "الدارجة · FR · EN",
       stats: [
-        { label: "مشاريع منجزة بنجاح", value: "+8" },
-        { label: "مسارات خدمات تقنية", value: "6" },
-        { label: "أقصى وقت للاستجابة", value: "24 س" },
+        { label: "مشاريع مخدومة", value: "+8" },
+        { label: "خدمات تقنية", value: "6" },
+        { label: "أقصى وقت للرد", value: "24 سا" },
       ],
       visual: {
-        online: "متصل الآن",
-        location: "الجزائر · متاح عن بُعد",
-        codeFocus: '"نتائج تجارية"',
-        codeArch: '"قابلة للتوسع"',
-        codePerf: '"فائقة السرعة"',
-        buildReady: "بيئة الإنتاج جاهزة ومستقرة",
+        role: "مطور ويب Full-Stack",
+        online: "متوفر الآن",
+        location: "الجزائر · عن بُعد",
+        codeFocus: '"نتائج ومبيعات"',
+        codeArch: '"ساهل للتطوير"',
+        codePerf: '"خفيف على 4G"',
+        buildReady: "الموقع واجد للخدمة",
         more: "+ المزيد",
-        conversionTitle: "تصميم مخصص للتحويل",
-        conversionSub: "كود وتجربة بيع فعالة",
-        engineeringTitle: "هندسة برمجية",
-        scaleTitle: "بنية مهيأة للنمو",
+        conversionTitle: "مخدوم للطلب السريع",
+        conversionSub: "وضوح وتنظيم",
+        engineeringTitle: "هندسة الويب",
+        scaleTitle: "مبني باش يدوم",
       },
     },
     whyHireMe: {
-      eyebrow: "لماذا يختارني أصحاب الأعمال؟",
-      titleLine1: "ليس مجرد موقع للعرض.",
-      titleLine2: "بل أداة تقنية مبنية لـ",
-      titleHighlight: "جلب المبيعات والعملاء.",
-      leadText: "الموقع الجميل وحده لا يكفي. أبني كل صفحة واضعاً في الحسبان سؤالاً جوهرياً:",
-      leadQuestion: "هل سيساعدك هذا الموقع في استقبال اتصالات، حجوزات، أو مبيعات حقيقية؟",
-      subText: "سرعة تحميل خارقة، وضوح تام في العروض، ربط مباشر بواتساب، تدفق طلبات بضغطة زر، وتهيئة لمحركات البحث (SEO) — ملائمة تماماً لطبيعة السوق.",
+      eyebrow: "علاش أصحاب المشاريع يخدمو معايا",
+      titleLine1: "ماشي غير سيت وخلاص.",
+      titleLine2: "أداة مخدومة باش",
+      titleHighlight: "تجيبلك خدمة وبيع.",
+      leadText: "سيت شباب وحدو ما يكفيش. كي نخدم أي موقع نركز على حاجة وحدة مهمة:",
+      leadQuestion: "هل هذا السيت راح يعاونك تجيب اتصالات، حجوزات، ولا طلبيات بالصح؟",
+      subText:
+        "سرعة في التيليفون، عروض باينة، ربط ديريكت مع واتساب، طلب ساهل والدفع عند الاستلام، وظهور في جوجل — كلش على حساب السوق الجزائري.",
       reasons: [
         {
-          title: "مصمم لتحقيق أعلى نسبة تحويل (Conversion)",
-          description: "عروض بيع واضحة، أزرار دعوة للشراء في مواضعها الصحيحة، وتجربة سلسة تدفع الزبون لاتخاذ القرار مباشرة.",
+          title: "مخدوم باش يحوّل الزائر لزبون",
+          description:
+            "عرض واضح، هدرة مفهومة، وأزرار التواصل والطلب محطوطين في البلاصة اللي يقرر فيها الزبون يتعامل معاك.",
         },
         {
-          title: "فائق السرعة على هواتف زبائنك",
-          description: "مهيأ بدقة للهواتف المحمولة حتى مع شبكات 4G المتوسطة والأجهزة البسيطة لضمان عدم هروب أي زبون.",
+          title: "خفيف وسريع في الهاتف والـ 4G",
+          description:
+            "مضبوط مليح باش يتحل بالخف عند زبائنك في الهاتف، حتى مع كونيكسيون 4G متوسطة وبلا ثقل.",
         },
         {
-          title: "لوحة تحكم سهلة ومرنة للإدارة",
-          description: "حلول WooCommerce أو كود برمجي مخصص يتيح لك ولفريقك التحكم الكامل بالمنتجات والطلبات والأسعار دون الحاجة لمعرفة تقنية.",
+          title: "تقدر تسيّرو وحدك بلا تعب",
+          description:
+            "سواء على WordPress و WooCommerce ولا بكود مخصص — كلش منظم باش تبدل الأسعار وتتابع الطلبيات وحدك.",
         },
         {
-          title: "تواصل مباشر وصريح بدون وسطاء",
-          description: "أنت تتحدث مباشرة مع المطور الذي يبرمج مشروعك. نطاق عمل واضح، التزام تام بالمواعيد، وبدون مصطلحات تقنية معقدة.",
+          title: "تواصل ديريكت وصريح",
+          description:
+            "تهدر مباشرة مع الشخص اللي راه يبرمج في مشروعك. اتفاق واضح، مدة مضبوطة، وبلا وسطاء ولا تعقيد.",
         },
       ],
     },
     work: {
       eyebrow: "أبرز الأعمال",
       titleLine1: "مشاريع حقيقية.",
-      titleHighlight: "قيمة تجارية ملموسة.",
-      leadText: "ليست قوالب تجريبية أو محاكاة دروس. كل مشروع تم بناؤه لحل مشكلة عمل حقيقية وتسهيل البيع للعميل.",
-      viewAll: "عرض جميع المشاريع",
+      titleHighlight: "بقيمة فعلية في السوق.",
+      leadText:
+        "ماشي قوالب فارغة ولا تجارب تعلم. كل مشروع هنا تخدم باش يحل مشكل حقيقي في البيع ولا التسيير.",
+      viewAll: "شوف كامل المشاريع",
       caseStudy: "دراسة الحالة",
-      liveDemo: "معاينة حية للموقع",
-      keyFeature: "الميزة المحورية",
+      liveDemo: "شوف الموقع",
+      keyFeature: "أهم نقطة",
+      privateProject: "مشروع شخصي خاص",
+      privateProjectBadge: "مشروع خاص",
+      auto: "تلقائي",
+      paused: "متوقف",
+      pauseAutoplay: "وقف العرض التلقائي",
+      startAutoplay: "شغل العرض التلقائي",
+      previousProject: "المشروع اللي قبل",
+      nextProject: "المشروع اللي بعد",
+      carouselAriaLabel: "عرض المشاريع المختارة",
     },
     services: {
-      eyebrow: "الخدمات التقنية",
-      titleLine1: "ما الذي يمكنني بناؤه",
-      titleHighlight: "لتطوير وتوسيع مشروعك.",
-      detailedPricing: "تفاصيل الأسعار",
+      eyebrow: "الخدمات",
+      titleLine1: "وش نقدر نبنيلك",
+      titleHighlight: "لمشروعك.",
+      detailedPricing: "الأسعار الابتدائية",
     },
     about: {
-      eyebrow: "نبذة عني",
-      titleLine1: "مطور برمجيات يمتلك",
-      titleHighlight: "عقلية ورؤية تجارية.",
-      p1: "أنا محمد، مطور ويب Full-Stack طموح ومقيم في الجزائر. أواصل باستمرار تعزيز كفاءتي في هندسة الـ Full-Stack والأنظمة المتكاملة — بينما أسلّم بالفعل مواقع ومتاجر رقمية فعالة لأصحاب أعمال حقيقيين.",
-      p2: "هدفي ليس مجرد كتابة أسطر من الكود، بل فهم طبيعة زبائنك، مسار مبيعاتك، وبناء منصة تقدم قيمة ملموسة لنمو نشاطك التجاري: مزيد من الاتصالات، طلبات أسهل، ومصداقية أقوى.",
+      eyebrow: "عني",
+      titleLine1: "مطور يخمّم في",
+      titleHighlight: "مصلحة مشروعك قبل الكود.",
+      imageAlt: "محمد — مطور ويب Full-Stack",
+      p1: "أنا محمد، مطور ويب Full-Stack مقيم في الجزائر. راني نطور باستمرار في مهاراتي في البرمجة وهندسة الأنظمة — وفي نفس الوقت راني نخدم ونسلم مواقع ومتاجر إلكترونية حقيقية لزبائن في الميدان.",
+      p2: "الكود هو غير جزء من الخدمة. نحب نفهم كيفاش يخدم مشروعك، وش يحتاجو زبائنك، ووين راه يضيع الوقت ولا المبيعات — باش نطلعلك سيت ولا نظام يعاونك صح في البيع والثقة.",
       principles: [
-        { label: "رؤية تجارية هادفة", desc: "كل ميزة برمجية ترتبط بعائد استثماري واضح." },
-        { label: "عناية فائقة بتجربة الـ UI/UX", desc: "واجهات نظيفة، عصرية، ومريحة للمستخدم." },
-        { label: "كود نظيف وقابل للصيانة", desc: "بنية قوية قابلة للتوسع والتسليم السلس." },
-        { label: "تطوير مستمر للأدوات", desc: "Next.js، Node.js، وقواعد بيانات PostgreSQL." },
+        { label: "تفكير عملي وتجاري", desc: "كل ميزة عندها فايدة واضحة في خدمتك." },
+        { label: "اهتمام بالواجهة والراحة", desc: "تصميم نقي وساهل للاستعمال في الهاتف." },
+        { label: "كود نقي ومرتب", desc: "ساهل باش تزيد فيه وتتطور معاه مستقبلاً." },
+        { label: "تقنيات حديثة", desc: "Next.js، Node.js، و PostgreSQL." },
       ],
     },
     process: {
-      eyebrow: "منهجية العمل",
-      title: "من الفكرة المبدئية إلى الإطلاق الرسمي.",
-      subtitle: "منهجية واضحة ومنظمة لتحويل فكرة مشروعك إلى منتج رقمي موثوق، سريع، ومتقن التفاصيل.",
+      eyebrow: "طريقة العمل",
+      title: "من الفكرة حتى يولي السيت يخدم.",
+      subtitle: "خطوات باينة ومنظمة باش تبقى دايماً على علم بوين وصل مشروعك.",
       steps: [
         {
           number: "01",
-          title: "الاستكشاف والتحليل",
-          description: "فهم طبيعة عملك التجاري، أهدافك، جمهورك المستهدف، وتحديد المتطلبات بدقة قبل كتابة أي كود.",
+          title: "نفهموا المشروع",
+          description:
+            "نقعدوا ونهدروا على نشاطك، زبائنك، والأهداف اللي حاب توصلها قبل ما نبداو أي تصميم ولا كود.",
         },
         {
           number: "02",
           title: "التخطيط والهيكلة",
-          description: "رسم هيكل الموقع، ميزات المنصة، مسار تجربة المستخدم، والحلول التقنية الأنسب لنجاح المشروع.",
+          description:
+            "نحددو الصفحات، الميزات الأساسية، مسار الطلب ولا التواصل، وأفضل حل تقني يناسب ميزانيتك.",
         },
         {
           number: "03",
           title: "البناء والبرمجة",
-          description: "تصميم وتطوير الموقع أو التطبيق بكود نظيف، قابل للتوسع، ومتوافق مع المعايير الحديثة.",
+          description:
+            "نصمم ونطور الموقع ولا التطبيق بكود نقي، متجاوب مع كامل الشاشات، ومضمون في الخدمة.",
         },
         {
           number: "04",
-          title: "التحسين والاختبار",
-          description: "فحص الأداء بدقة، اختبار سرعة الاستجابة على مختلف الهواتف والشاشات، وضبط كافة التفاعلات.",
+          title: "التجربة والضبط",
+          description:
+            "نجربو كلش في التيليفون والبيسي وعلى شبكات حقيقية باش نتأكدو من السرعة وما كاين حتى خطأ.",
         },
         {
           number: "05",
           title: "الإطلاق والتسليم",
-          description: "رفع الموقع على الاستضافة، التأكد من جاهزية كل التدفقات البرمجية، وتسليمه لبدء استقبال الطلبات.",
+          description:
+            "نطلعو الموقع في الدومين تاعو، نربطو أدوات التتبع، ونوريلك كيفاش تسيّرو بكل بساطة.",
         },
       ],
     },
     stack: {
-      eyebrow: "المهارات والتقنيات",
-      titleLine1: "الأدوات والتقنيات التي",
-      titleHighlight: "أعتمد عليها في البناء.",
-      leadText: "ترسانة تقنية عملية مواكبة لأحدث معايير تطوير الويب الحديث، التطبيقات المتكاملة، ومتاجر التجارة الإلكترونية.",
+      eyebrow: "الأدوات والتقنيات",
+      titleLine1: "التقنيات اللي",
+      titleHighlight: "نعتمد عليها.",
+      leadText:
+        "أدوات عملية نخدم بيها كل يوم في تطوير المواقع الحديثة، تطبيقات الويب الكاملة، والتجارة الإلكترونية.",
     },
     contact: {
-      eyebrow: "تواصل معي",
-      titleLine1: "هل لديك فكرة مشروع ترغب بتنفيذها؟",
-      titleHighlight: "دعنا نبنيه باحترافية.",
-      leadText: "سواء كنت تحتاج موقعاً مؤسساتياً راقياً، متجراً إلكترونياً يدعم الدفع عند الاستلام، حلاً مخصصاً على WordPress، أو تطبيق ويب متكامل — دعنا نتحدث حول ما تبنيه.",
-      whatsappCta: "ابدأ المحادثة عبر واتساب",
-      whatsappUrl: "https://wa.me/213794298501?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A7%D8%B7%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF.",
-      emailLabel: "البريد الإلكتروني",
-      locationLabel: "المقر الجغرافي",
-      locationValue: "الجزائر · متاح للعمل عن بُعد محلياً ودولياً",
-      socialLabel: "شبكات التواصل",
+      eyebrow: "تواصل معايا",
+      titleLine1: "عندك مشروع في بالك؟",
+      titleHighlight: "يلا نخدموه كيما يلزم.",
+      leadText:
+        "إذا خاصك موقع لشركتك، متجر إلكتروني بالدفع عند الاستلام، حل مخصص على WordPress، ولا تطبيق ويب — ابعثلي ميساج ونهدروا في التفاصيل.",
+      whatsappCta: "ابدا الهدرة في واتساب",
+      whatsappUrl:
+        "https://wa.me/213794298501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D8%AA%D8%A7%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%20%D9%86%D9%87%D8%AF%D8%B1%D9%88%D8%A7%20%D8%B9%D9%84%D9%89%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9.",
+      emailLabel: "الإيميل",
+      locationLabel: "المكان",
+      locationValue: "الجزائر · خدمة محلية وعن بُعد",
+      socialLabel: "الحسابات",
     },
     projectsPage: {
-      eyebrow: "المشاريع المنجزة",
-      titleLine1: "مشاريع تم إطلاقها",
-      titleHighlight: "وتحقق مبيعات",
-      titleSuffix: "ونتائج",
-      leadText: "مجموعة من المواقع، المتاجر الإلكترونية، وتطبيقات الويب التي تم بناؤها لحل مشكلات حقيقية في التجارة والإنتاج.",
+      eyebrow: "المشاريع",
+      titleLine1: "مشاريع تخدم",
+      titleHighlight: "وتجيب نتائج",
+      titleSuffix: "في الميدان",
+      leadText:
+        "مجموعة من المواقع، المتاجر الإلكترونية، وتطبيقات الويب المخدومة لزبائن وفرق عمل حقيقية.",
       countSuffix: "مشاريع",
-      filterAll: "جميع المشاريع",
+      filterAll: "كامل المشاريع",
       filterEcommerce: "التجارة الإلكترونية",
       filterBusinessSystems: "أنظمة الأعمال",
       filterWebApplications: "تطبيقات الويب",
       filterEducation: "التعليم والمنصات",
-      filterPortfolio: "المواقع الشخصية",
-      noProjectsTitle: "لا توجد مشاريع",
-      noProjectsDesc: "لا توجد مشاريع مطابقة للتصنيف المحدد حالياً.",
-      resetFilter: "عرض جميع المشاريع",
-      filterAriaLabel: "تصفية المشاريع حسب التصنيف",
-      ctaEyebrow: "هل يدور في بالك مشروع جديد؟",
-      ctaTitleLine1: "دعنا نبني شيئاً",
-      ctaTitleHighlight: "يصنع فارقاً حقيقياً في عملك.",
-      ctaButton: "تواصل معي لمناقشة التفاصيل",
+      filterPortfolio: "مواقع شخصية",
+      noProjectsTitle: "ما كانش مشاريع هنا",
+      noProjectsDesc: "ما كان حتى مشروع يطابق هذا التصنيف درك.",
+      resetFilter: "رجّع كامل المشاريع",
+      filterAriaLabel: "تصفية المشاريع حسب النوع",
+      ctaEyebrow: "عندك مشروع حاب تبنيه؟",
+      ctaTitleLine1: "يلا نخدمو حاجة",
+      ctaTitleHighlight: "تنفع مشروعك وتزيد في مبيعاتك.",
+      ctaButton: "ابعثلي نهدروا",
+    },
+    caseStudy: {
+      backToAll: "رجوع لكامل المشاريع",
+      visitLive: "زيارة الموقع المباشر",
+      exploreCaseStudy: "شوف تفاصيل المشروع",
+      heroCaption: "واجهة دارنا الشاملة: لوحة التحكم وتطبيقات الهاتف المتجاوبة",
+      productionVerified: "مؤكد وخدام في الإنتاج",
+      sectionOverview: "القسم ب • نظرة عامة",
+      overviewTitle: "الهدف من النظام والناس المستهدفة",
+      primaryObjective: "الهدف الأساسي",
+      targetAudience: "الجمهور والمستعملين",
+      technicalSpecs: "المواصفات التقنية",
+      systemVersion: "النظام V1.0",
+      sectionChallenge: "القسم ج • التحديات في السوق",
+      sectionSolution: "القسم د • الحل اللي بنيناه",
+      sectionArchitecture: "القسم هـ • البنية التقنية",
+      keyDecisions: "القرارات التقنية وأسبابها",
+      sectionFeatures: "القسم و • الميزات وحالة الجاهزية",
+      featuresTitle: "أهم وظائف النظام وحالة الإنجاز",
+      featuresSubtitle:
+        "تفصيل واضح لواش راه واجد وخدام درك في الإنتاج، وواش راه مخطط للتوسع من بعد.",
+      statusTarget: "هدف معماري للتوسع",
+      statusCompleted: "واجد وخدام في الإنتاج",
+      sectionProcess: "القسم ز • خطوات البناء",
+      processTitle: "مراحل التطوير خطوة بخطوة",
+      processSubtitle:
+        "الطريقة اللي تبعناها من دراسة السوق الجزائري حتى طلع نظام مستقر للخدمة اليومية.",
+      sectionShowcase: "القسم ح • معاينة الواجهات",
+      nextProject: "المشروع اللي موراه",
+      allProjects: "كامل المشاريع",
+      viewProject: "شوف المشروع",
+      returnToAll: "الرجوع لكامل المشاريع",
+    },
+    notFound: {
+      badge: "404 — الصفحة ما كانتش",
+      title: "الصفحة ولا المشروع ما تلاقيناهش",
+      description: "الرابط اللي راك تحوس عليه ما كانش ولا تبدلت بلاصتو.",
+      allProjects: "كامل المشاريع",
+      returnHome: "رجوع للرئيسية",
     },
   },
 };
@@ -403,9 +970,10 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
       title: "Lumen Store",
       category: "eCommerce",
       year: "2026",
-      description: "A custom WooCommerce fashion store focused on a clean shopping experience and flexible store management.",
+      description:
+        "A custom WooCommerce fashion store focused on a clean shopping experience and flexible day-to-day catalog management.",
       stack: ["WordPress", "WooCommerce", "PHP", "Tailwind CSS"],
-      featuredPoint: "Custom storefront and WooCommerce management experience.",
+      featuredPoint: "Custom storefront and straightforward WooCommerce order management.",
       image: "/projects/lumen-store.webp",
       liveUrl: "https://lumen-store.42web.io",
       featured: true,
@@ -415,10 +983,11 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
       title: "Delivery Manager",
       category: "Business System",
       year: "2026",
-      description: "A custom WooCommerce system for managing orders, couriers, stock, returns, and delivery operations.",
+      description:
+        "A custom WooCommerce system built to manage orders, couriers, stock levels, returns, and local delivery workflows.",
       stack: ["WordPress", "WooCommerce", "PHP", "REST API"],
       image: "/projects/Delivery-manager.webp",
-      featuredPoint: "Courier integration with order, stock, and return workflows.",
+      featuredPoint: "Courier integration paired with order, stock, and return tracking.",
       featured: false,
     },
     {
@@ -427,7 +996,7 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
       category: "Education Platform / LMS",
       year: "2026",
       description:
-        "A bilingual online learning platform built with WordPress and Tutor LMS, featuring a custom-designed learning environment tailored to students and instructors, with structured course management and dedicated user experiences.",
+        "A multilingual online learning platform built with WordPress and Tutor LMS, featuring tailored interfaces for students and instructors alongside structured course management.",
       stack: [
         "WordPress",
         "PHP",
@@ -438,7 +1007,7 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
         "Custom UI Components",
       ],
       featuredPoint:
-        "A customized bilingual LMS experience built on WordPress and Tutor LMS, with dedicated student and instructor interfaces and a structured course management environment.",
+        "Custom learning experience on WordPress and Tutor LMS with dedicated student and instructor dashboards.",
       image: "/projects/3alemni.webp",
       liveUrl: "https://3alemni.42web.io",
       featured: false,
@@ -448,9 +1017,10 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
       title: "Data Science Portfolio",
       category: "Portfolio",
       year: "2026",
-      description: "A modern portfolio website built for a Data Science student to showcase projects, skills, and academic work.",
+      description:
+        "A clean portfolio built for a Data Science student to present technical projects, skills, and academic work clearly.",
       stack: ["Next.js", "JavaScript", "Tailwind CSS", "Supabase"],
-      featuredPoint: "Custom portfolio architecture built around projects and dynamic content.",
+      featuredPoint: "Dynamic project showcase backed by Next.js and Supabase.",
       image: "/projects/data-science-portfolio.webp",
       liveUrl: "https://mehdimadi.vercel.app",
       featured: true,
@@ -460,9 +1030,10 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
       title: "WldElroudjiShoes",
       category: "eCommerce",
       year: "2026",
-      description: "A mobile-first WooCommerce store for a local footwear business with a streamlined ordering and Algerian delivery experience.",
+      description:
+        "A mobile-first WooCommerce store for an Algerian footwear brand, built around fast product browsing and local wilaya delivery.",
       stack: ["WordPress", "WooCommerce", "PHP", "Tailwind CSS"],
-      featuredPoint: "One-click ordering with an Algerian delivery flow.",
+      featuredPoint: "Direct one-step ordering with an Algerian cash-on-delivery flow.",
       image: "/assets/aistudio/1794060464052_8c24ab4d.jpg",
       liveUrl: "https://wldelroudjishoes.com",
       featured: true,
@@ -473,7 +1044,7 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
       category: "Personal Web Application",
       year: "2026",
       description:
-        "A private, cinematic web application built for personal TV series discovery and viewing. Features a polished responsive interface, personal watchlists, viewing history, and an integrated media player.",
+        "A private, cinematic web application built for personal TV series discovery and viewing. Features a responsive interface, personal watchlists, viewing history, and an integrated media player.",
       stack: [
         "Next.js",
         "React",
@@ -485,19 +1056,20 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
         "State Management",
       ],
       featuredPoint:
-        "Private personal architecture with catalog discovery, local viewing history and watchlist persistence, and integrated media playback.",
+        "Private personal architecture with catalog discovery, local watchlist and viewing history persistence, and integrated playback.",
       image: "/assets/aistudio/file_00000000dbf881f4bb101ed2c4473fcc_ed388ed1.png",
       featured: true,
     },
   ],
-  ar: [
+
+  fr: [
     {
       slug: "darna",
       title: "DARNA",
-      category: "نظام إدارة التجارة الإلكترونية",
+      category: "Système E-Commerce & Gestion",
       year: "2026",
       description:
-        "حل متكامل لصفحات الهبوط موجه للسوق الجزائري، مدعوم بلوحة تحكم مخصصة تجمع إدارة الطلبات، عمليات التوصيل، أسعار الشحن، وتتبع الحملات التسويقية في نظام واحد.",
+        "Une solution de page de vente orientée conversion pour le marché e-commerce algérien, reliée à un tableau de bord sur mesure qui centralise commandes, livraisons, tarifs par wilaya et suivi publicitaire.",
       stack: [
         "WordPress",
         "PHP",
@@ -511,7 +1083,7 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
         "Google Tracking",
       ],
       featuredPoint:
-        "نظام متكامل لإدارة الأعمال يجمع صفحات الهبوط المخصصة، معالجة الطلبات، إدارة أسعار التوصيل عبر 58 ولاية، بنية قابلة للتوسع لدعم أكثر من 80 شركة توصيل، وتتبع الحملات التسويقية عبر منصات متعددة.",
+        "Un système centralisé regroupant pages de commande directe, gestion des 58 wilayas, architecture évolutive vers 80+ sociétés de livraison et suivi multi-pixels.",
       image: "/projects/darna.webp",
       caseStudyUrl: "/projects/darna",
       liveUrl: "https://darna.wldelroudjishoes.com",
@@ -519,34 +1091,36 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
     },
     {
       slug: "lumen-store",
-      title: "متجر Lumen للأزياء",
-      category: "تجارة إلكترونية",
+      title: "Lumen Store",
+      category: "E-commerce",
       year: "2026",
-      description: "متجر إلكتروني مخصص لملابس الموضة مبني بـ WooCommerce يركز على تجربة تسوق سريعة وإدارة مرنة وسهلة للمنتجات والمخزون.",
+      description:
+        "Boutique WooCommerce dédiée à la mode, conçue pour offrir une navigation fluide sur mobile et une gestion simple du catalogue au quotidien.",
       stack: ["WordPress", "WooCommerce", "PHP", "Tailwind CSS"],
-      featuredPoint: "واجهة متجر مخصصة وتجربة إدارة منتجات مبسطة وسريعة للمتجر.",
+      featuredPoint: "Boutique sur mesure et gestion simplifiée des commandes sous WooCommerce.",
       image: "/projects/lumen-store.webp",
       liveUrl: "https://lumen-store.42web.io",
       featured: true,
     },
     {
       slug: "delivery-manager",
-      title: "نظام إدارة التوصيل (Delivery Manager)",
-      category: "أنظمة أعمال ولوجستيات",
+      title: "Delivery Manager",
+      category: "Système métier",
       year: "2026",
-      description: "نظام مخصص متكامل لربط شركات التوصيل، تتبع الطرود، إدارة المخزون، ومعالجة المردودات وتدفق الطلبات بدقة.",
+      description:
+        "Outil WooCommerce sur mesure pour suivre les commandes, les livreurs, l'état des stocks, les retours et les expéditions.",
       stack: ["WordPress", "WooCommerce", "PHP", "REST API"],
       image: "/projects/Delivery-manager.webp",
-      featuredPoint: "ربط متقدم مع شركات التوصيل وتتبع آلي لدورة حياة الطلب والمخزون.",
+      featuredPoint: "Connexion aux livreurs avec suivi des commandes, du stock et des retours.",
       featured: false,
     },
     {
       slug: "3alemni",
-      title: "علّمني",
-      category: "منصة تعليمية / نظام إدارة التعلّم",
+      title: "3alemni",
+      category: "Plateforme Éducative / LMS",
       year: "2026",
       description:
-        "منصة تعليم إلكتروني ثنائية اللغة مبنية باستخدام WordPress وTutor LMS، توفر بيئة تعليمية مخصصة للطلاب والأساتذة، مع تنظيم الدورات التعليمية وتجارب استخدام مصممة حسب احتياجات كل مستخدم.",
+        "Plateforme de formation en ligne multilingue basée sur WordPress et Tutor LMS, avec des espaces dédiés aux étudiants et aux formateurs.",
       stack: [
         "WordPress",
         "PHP",
@@ -557,31 +1131,33 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
         "Custom UI Components",
       ],
       featuredPoint:
-        "تجربة تعليم إلكتروني ثنائية اللغة مبنية باستخدام WordPress وTutor LMS، مع واجهات مخصصة للطلاب والأساتذة وبيئة منظمة لإدارة الدورات التعليمية.",
+        "Environnement d'apprentissage sur mesure avec espaces étudiant et formateur distincts.",
       image: "/projects/3alemni.webp",
       liveUrl: "https://3alemni.42web.io",
       featured: false,
     },
     {
       slug: "data-science-portfolio",
-      title: "بورتفوليو لعلوم البيانات",
-      category: "مواقع شخصية وبورتفوليو",
+      title: "Data Science Portfolio",
+      category: "Portfolio",
       year: "2026",
-      description: "موقع بورتفوليو عصري تفاعلي لطالب وباحث في علوم البيانات لعرض النماذج الذكية، المهارات، والأعمال الأكاديمية.",
+      description:
+        "Portfolio moderne développé pour un étudiant en Data Science afin de présenter ses projets techniques, ses compétences et ses travaux académiques.",
       stack: ["Next.js", "JavaScript", "Tailwind CSS", "Supabase"],
-      featuredPoint: "بنية هندسية متطورة لعرض المشاريع البرمجية والمحتوى الديناميكي.",
+      featuredPoint: "Architecture dynamique avec présentation structurée des projets sous Next.js et Supabase.",
       image: "/projects/data-science-portfolio.webp",
       liveUrl: "https://mehdimadi.vercel.app",
       featured: true,
     },
     {
       slug: "wldelroudjishoes",
-      title: "متجر WldElroudji للأحذية",
-      category: "تجارة إلكترونية محلية",
+      title: "WldElroudjiShoes",
+      category: "E-commerce",
       year: "2026",
-      description: "متجر WooCommerce متوافق تماماً مع الهواتف لعلامة أحذية محلية، يتميز بصفحة طلب مبسطة وتدفق توصيل مخصص للولايات الجزائرية والدفع عند الاستلام.",
+      description:
+        "Boutique WooCommerce pensée mobile-first pour une marque algérienne de chaussures, avec commande rapide et livraison sur toutes les wilayas.",
       stack: ["WordPress", "WooCommerce", "PHP", "Tailwind CSS"],
-      featuredPoint: "نظام طلب سريع بضغطة زر وتكامل مع شركات التوصيل المحلية والدفع عند الاستلام.",
+      featuredPoint: "Commande en une étape adaptée au paiement à la livraison en Algérie.",
       image: "/assets/aistudio/1794060464052_8c24ab4d.jpg",
       liveUrl: "https://wldelroudjishoes.com",
       featured: true,
@@ -589,10 +1165,10 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
     {
       slug: "dizihub",
       title: "DiziHub",
-      category: "تطبيق ويب شخصي",
+      category: "Application Web Personnelle",
       year: "2026",
       description:
-        "تطبيق ويب شخصي وخاص لاكتشاف المسلسلات ومتابعة مشاهدتها، يتميز بواجهة سينمائية متجاوبة، وقوائم مشاهدة شخصية، وسجل للمشاهدة، ومشغل وسائط مدمج.",
+        "Application web privée conçue pour un usage personnel de découverte et de suivi de séries. Interface responsive soignée, liste de suivi, historique de visionnage et lecteur intégré.",
       stack: [
         "Next.js",
         "React",
@@ -604,7 +1180,131 @@ export const localizedProjects: Record<Language, ProjectTranslation[]> = {
         "State Management",
       ],
       featuredPoint:
-        "بنية تطبيق شخصي خاص مع محرك استكشاف، وحفظ سجل المشاهدة وقوائم المتابعة محلياً، ومحرك تشغيل وسائط مدمج.",
+        "Architecture privée avec catalogue interactif, sauvegarde locale de l'historique et lecteur média intégré.",
+      image: "/assets/aistudio/file_00000000dbf881f4bb101ed2c4473fcc_ed388ed1.png",
+      featured: true,
+    },
+  ],
+
+  ar: [
+    {
+      slug: "darna",
+      title: "DARNA",
+      category: "نظام إدارة التجارة الإلكترونية",
+      year: "2026",
+      description:
+        "نظام متكامل لصفحات البيع موجه للتجارة الإلكترونية في الجزائر، مربوط بلوحة تحكم مخصصة تجمع تسيير الطلبيات، التوصيل لـ 58 ولاية، حساب الأسعار، وتتبع الإعلانات.",
+      stack: [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "Tailwind CSS",
+        "REST API",
+        "Custom WordPress Plugin Architecture",
+        "External Shipping API Integrations",
+        "Meta Pixel",
+        "TikTok Pixel",
+        "Google Tracking",
+      ],
+      featuredPoint:
+        "نظام واحد يجمع صفحة طلب سريعة، تسعيرة 58 ولاية، تهيئة للربط مع أكثر من 80 شركة توصيل، وتتبع بكسلات الإعلانات.",
+      image: "/projects/darna.webp",
+      caseStudyUrl: "/projects/darna",
+      liveUrl: "https://darna.wldelroudjishoes.com",
+      featured: true,
+    },
+    {
+      slug: "lumen-store",
+      title: "متجر Lumen للأزياء",
+      category: "تجارة إلكترونية",
+      year: "2026",
+      description:
+        "متجر ملابس مخصص مبني على WooCommerce، يركز على تجربة شراء خفيفة في الهاتف وتسيير ساهل للمنتجات والمخزون.",
+      stack: ["WordPress", "WooCommerce", "PHP", "Tailwind CSS"],
+      featuredPoint: "واجهة متجر مرتبة وتسيير يومي ساهل للطلبيات في WooCommerce.",
+      image: "/projects/lumen-store.webp",
+      liveUrl: "https://lumen-store.42web.io",
+      featured: true,
+    },
+    {
+      slug: "delivery-manager",
+      title: "Delivery Manager",
+      category: "أنظمة أعمال ولوجستيات",
+      year: "2026",
+      description:
+        "نظام مخصص على WooCommerce لتتبع الطلبيات، الموزعين، المخزون، المردودات (الروتور)، وحركة التوصيل.",
+      stack: ["WordPress", "WooCommerce", "PHP", "REST API"],
+      image: "/projects/Delivery-manager.webp",
+      featuredPoint: "ربط شركات التوصيل مع متابعة كاملة للمخزون وحالات الروتور.",
+      featured: false,
+    },
+    {
+      slug: "3alemni",
+      title: "علّمني (3alemni)",
+      category: "منصة تعليمية / LMS",
+      year: "2026",
+      description:
+        "منصة تعليم عن بُعد متعددة اللغات مبنية بـ WordPress و Tutor LMS، فيها واجهة مخصصة للطلبة وأخرى للأساتذة مع تنظيم كامل للدورات.",
+      stack: [
+        "WordPress",
+        "PHP",
+        "Tutor LMS",
+        "JavaScript",
+        "Tailwind CSS",
+        "Custom WordPress Theme",
+        "Custom UI Components",
+      ],
+      featuredPoint:
+        "تجربة تعلم مخصصة بواجهات واضحة للطلبة والأساتذة وإدارة منظمة للمحتوى.",
+      image: "/projects/3alemni.webp",
+      liveUrl: "https://3alemni.42web.io",
+      featured: false,
+    },
+    {
+      slug: "data-science-portfolio",
+      title: "بورتفوليو علوم البيانات",
+      category: "مواقع شخصية وبورتفوليو",
+      year: "2026",
+      description:
+        "موقع بورتفوليو عصري لطالب في علوم البيانات لعرض مشاريعه التقنية، مهاراته، وأعماله الأكاديمية بطريقة واضحة.",
+      stack: ["Next.js", "JavaScript", "Tailwind CSS", "Supabase"],
+      featuredPoint: "بنية حديثة لعرض المشاريع والمحتوى ديناميكياً عبر Next.js و Supabase.",
+      image: "/projects/data-science-portfolio.webp",
+      liveUrl: "https://mehdimadi.vercel.app",
+      featured: true,
+    },
+    {
+      slug: "wldelroudjishoes",
+      title: "WldElroudjiShoes",
+      category: "تجارة إلكترونية",
+      year: "2026",
+      description:
+        "متجر أحذية جزائري مخدوم على WooCommerce ومضبوط للهواتف، يسهل على الزبون يشوف الموديلات ويطلب مباشرة مع التوصيل للولايات.",
+      stack: ["WordPress", "WooCommerce", "PHP", "Tailwind CSS"],
+      featuredPoint: "طلب مباشر في خطوة وحدة مع التوصيل والدفع عند الاستلام.",
+      image: "/assets/aistudio/1794060464052_8c24ab4d.jpg",
+      liveUrl: "https://wldelroudjishoes.com",
+      featured: true,
+    },
+    {
+      slug: "dizihub",
+      title: "DiziHub",
+      category: "تطبيق ويب شخصي",
+      year: "2026",
+      description:
+        "تطبيق ويب شخصي وخاص لاستكشاف المسلسلات ومتابعتها، مخدوم بواجهة سينمائية متجاوبة، قائمة متابعة خاصة، سجل مشاهدة، ومشغل فيديو مدمج.",
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Media Player API",
+        "TMDB API",
+        "Local Persistence",
+        "State Management",
+      ],
+      featuredPoint:
+        "تطبيق شخصي خاص مع محرك بحث للمسلسلات، حفظ محلي لسجل المشاهدة والقوائم، ومشغل مدمج.",
       image: "/assets/aistudio/file_00000000dbf881f4bb101ed2c4473fcc_ed388ed1.png",
       featured: true,
     },
@@ -616,98 +1316,168 @@ export const localizedServices: Record<Language, ServiceTranslation[]> = {
     {
       slug: "business-websites",
       title: "Business Websites",
-      tagline: "Look credible and get contacted more.",
-      description: "Fast, responsive websites for businesses that need a clear online presence and a direct path to inquiries.",
+      tagline: "Look credible and get more inquiries.",
+      description:
+        "Fast, responsive websites for local companies, clinics, agencies, and service providers who want clear positioning and direct client contact.",
       duration: "3–5 days",
       startingPrice: "from 35,000 DZD",
     },
     {
       slug: "ecommerce-websites",
       title: "E-commerce Websites",
-      tagline: "Sell online, including cash on delivery.",
-      description: "Mobile-first stores with product catalogs, checkout, delivery flows, and the tools needed to manage orders.",
+      tagline: "Sell online with cash-on-delivery ready.",
+      description:
+        "Mobile-first stores built with organized catalogs, one-step checkout, wilaya delivery pricing, and straightforward order management.",
       duration: "1–2 weeks",
       startingPrice: "from 75,000 DZD",
     },
     {
       slug: "wordpress-woocommerce",
       title: "WordPress & WooCommerce",
-      tagline: "A store you can manage yourself.",
-      description: "Custom WordPress and WooCommerce solutions, from tailored themes and checkout flows to business-specific functionality.",
+      tagline: "A store or site you control yourself.",
+      description:
+        "Custom WordPress and WooCommerce builds — from tailored themes and faster checkouts to custom business plugins.",
       duration: "4–7 days",
       startingPrice: "from 45,000 DZD",
     },
     {
       slug: "custom-react-applications",
       title: "Custom React Applications",
-      tagline: "Interactive tools, dashboards, booking flows.",
-      description: "When WordPress isn't enough: fast React and Next.js interfaces with real application logic.",
+      tagline: "Dashboards, booking flows, and interactive tools.",
+      description:
+        "When standard templates aren't enough: fast React and Next.js interfaces designed around specific workflows.",
       duration: "1–3 weeks",
       startingPrice: "On quote",
     },
     {
       slug: "full-stack-web-apps",
       title: "Full-Stack Web Apps",
-      tagline: "Frontend + backend + database, end-to-end.",
-      description: "Node.js APIs, PostgreSQL, authentication, admin panels, and complete web application architecture.",
+      tagline: "Frontend, backend, and database working together.",
+      description:
+        "Complete web platforms with Node.js APIs, PostgreSQL databases, user roles, and clean admin dashboards.",
       duration: "2–4 weeks",
       startingPrice: "On quote",
     },
     {
       slug: "optimization-maintenance",
       title: "Optimization & Maintenance",
-      tagline: "Faster site, fewer headaches.",
-      description: "Performance improvements, mobile fixes, SEO basics, updates, backups, and ongoing maintenance.",
+      tagline: "Faster loading, fewer technical headaches.",
+      description:
+        "Speed improvements, mobile layout fixes, essential SEO setup, updates, backups, and ongoing technical care.",
       duration: "1–2 days",
       startingPrice: "from 10,000 DZD",
     },
   ],
+
+  fr: [
+    {
+      slug: "business-websites",
+      title: "Sites Vitrine & Entreprise",
+      tagline: "Inspirez confiance et recevez plus de demandes.",
+      description:
+        "Des sites rapides et adaptés au mobile pour les entreprises, cabinets et prestataires qui veulent présenter leurs services clairement et convertir leurs visiteurs.",
+      duration: "3–5 jours",
+      startingPrice: "à partir de 35 000 DZD",
+    },
+    {
+      slug: "ecommerce-websites",
+      title: "Boutiques E-commerce",
+      tagline: "Vendez en ligne avec paiement à la livraison.",
+      description:
+        "Boutiques pensées mobile-first avec catalogue clair, commande simplifiée, tarifs par wilaya et gestion pratique des commandes.",
+      duration: "1–2 semaines",
+      startingPrice: "à partir de 75 000 DZD",
+    },
+    {
+      slug: "wordpress-woocommerce",
+      title: "WordPress & WooCommerce",
+      tagline: "Un site ou une boutique que vous pilotez seul.",
+      description:
+        "Solutions WordPress et WooCommerce sur mesure : thèmes légers, tunnel de commande adapté au marché local et fonctionnalités spécifiques.",
+      duration: "4–7 jours",
+      startingPrice: "à partir de 45 000 DZD",
+    },
+    {
+      slug: "custom-react-applications",
+      title: "Applications React & Next.js",
+      tagline: "Outils interactifs, tableaux de bord et réservations.",
+      description:
+        "Quand un site classique ne suffit plus : des interfaces React et Next.js rapides adaptées à vos processus métier.",
+      duration: "1–3 semaines",
+      startingPrice: "Sur devis",
+    },
+    {
+      slug: "full-stack-web-apps",
+      title: "Applications Web Full-Stack",
+      tagline: "Interface, serveur et base de données de bout en bout.",
+      description:
+        "Conception complète avec APIs Node.js, base PostgreSQL, gestion des comptes, sécurité et tableau de bord d'administration.",
+      duration: "2–4 semaines",
+      startingPrice: "Sur devis",
+    },
+    {
+      slug: "optimization-maintenance",
+      title: "Optimisation & Maintenance",
+      tagline: "Un site plus rapide, sans mauvaises surprises.",
+      description:
+        "Amélioration des temps de chargement, corrections d'affichage mobile, bases SEO, mises à jour, sauvegardes et suivi technique.",
+      duration: "1–2 jours",
+      startingPrice: "à partir de 10 000 DZD",
+    },
+  ],
+
   ar: [
     {
       slug: "business-websites",
-      title: "مواقع الشركات والمؤسسات",
-      tagline: "حضور رقمي موثوق واستقبال المزيد من طلبات العملاء.",
-      description: "مواقع سريعة ومتجاوبة مصممة للشركات والمكاتب التي تحتاج إلى واجهة احترافية ومسار مباشر للتواصل وحجز الخدمات.",
+      title: "مواقع للشركات والخدمات",
+      tagline: "تبان باحترافية وتستقبل اتصالات أكثر.",
+      description:
+        "مواقع سريعة ومضبوطة في الهاتف للشركات، العيادات، الوكالات، وأصحاب الخدمات اللي حابين واجهة تزيد الثقة وتجيب طلبات.",
       duration: "3–5 أيام",
       startingPrice: "ابتداءً من 35,000 دج",
     },
     {
       slug: "ecommerce-websites",
-      title: "متاجر إلكترونية متكاملة للبيع",
-      tagline: "بيع منتجاتك أونلاين مع الدفع عند الاستلام (COD).",
-      description: "متاجر سريعة على الهاتف بكتالوج منتجات منظم، صفحة طلب سريعة، ربط شركات التوصيل المحلية، ولوحة كاملة لإدارة الطلبيات والمخزون.",
+      title: "متاجر إلكترونية (E-commerce)",
+      tagline: "بيع أونلاين مع الدفع عند الاستلام (COD).",
+      description:
+        "متاجر سريعة على الهاتف بكتالوج منظم، طلب في صفحة وحدة، تسعيرة التوصيل حسب الولايات، ولوحة واضحة لتسيير الطلبيات.",
       duration: "1–2 أسبوع",
       startingPrice: "ابتداءً من 75,000 دج",
     },
     {
       slug: "wordpress-woocommerce",
-      title: "حلول WordPress و WooCommerce مخصصة",
-      tagline: "متجر احترافي تديره بنفسك وبكل سهولة.",
-      description: "تطوير قوالب مخصصة، تسريع المتاجر، تخصيص خطوات الدفع، وإضافة وظائف ملائمة تماماً لطبيعة نشاطك التجاري.",
+      title: "تخصيص WordPress و WooCommerce",
+      tagline: "متجر ولا سيت تسيرو وحدك بكل راحة.",
+      description:
+        "خدمة مخصصة على WordPress و WooCommerce من تصميم القوالب الخفيفة حتى تعديل استمارة الطلب وإضافة ميزات على حساب مشروعك.",
       duration: "4–7 أيام",
       startingPrice: "ابتداءً من 45,000 دج",
     },
     {
       slug: "custom-react-applications",
-      title: "تطبيقات React و Next.js المخصصة",
-      tagline: "واجهات تفاعلية، لوحات تحكم، وأنظمة حجز متقدمة.",
-      description: "عندما لا تفي المنصات الجاهزة بالغرض: واجهات وتطبيقات تفاعلية فائقة السرعة مع منطق برمجي مخصص لمعالجة البيانات.",
+      title: "تطبيقات React و Next.js مخصصة",
+      tagline: "لوحات تحكم، أنظمة حجز، وأدوات تفاعلية.",
+      description:
+        "كي ما يكفيكش موقع عادي: واجهات سريعة وتفاعلية مبنية بـ React و Next.js على حساب طريقة خدمتك.",
       duration: "1–3 أسابيع",
-      startingPrice: "حسب متطلبات المشروع",
+      startingPrice: "حسب الطلب",
     },
     {
       slug: "full-stack-web-apps",
-      title: "تطبيقات ويب متكاملة (Full-Stack)",
-      tagline: "واجهة مستخدم + سيرفر خلفي + قواعد بيانات متصلة.",
-      description: "بناء واجهات برمجية Node.js APIs، قواعد بيانات PostgreSQL، إدارة المستخدمين، لوحات إدارة المحتوى، وتأمين النظام.",
+      title: "تطبيقات ويب كاملة (Full-Stack)",
+      tagline: "الواجهة + السيرفر + قاعدة البيانات مع بعض.",
+      description:
+        "تطوير كامل لنظامك بـ Node.js و PostgreSQL، مع تسيير الحسابات، الصلاحيات، ولوحة تحكم واضحة.",
       duration: "2–4 أسابيع",
-      startingPrice: "حسب متطلبات المشروع",
+      startingPrice: "حسب الطلب",
     },
     {
       slug: "optimization-maintenance",
-      title: "تسريع وصيانة وتأمين المواقع",
-      tagline: "موقع فائق السرعة، استقرار دائم، وراحة بال تامة.",
-      description: "رفع سرعة الموقع، إصلاح مشاكل التجاوب مع الهواتف، تحسين محركات البحث الأساسي (SEO)، التحديثات الأمنية والنسخ الاحتياطي الدوري.",
+      title: "تسريع وصيانة المواقع",
+      tagline: "سيت خفيف، مضمون، وبلا مشاكل.",
+      description:
+        "تحسين سرعة الموقع، تعديل مشاكل العرض في الهاتف، ضبط أساسيات جوجل (SEO)، التحديثات، والنسخ الاحتياطي.",
       duration: "1–2 يوم",
       startingPrice: "ابتداءً من 10,000 دج",
     },
@@ -718,7 +1488,7 @@ export const localizedSkillGroups: Record<Language, SkillGroupTranslation[]> = {
   en: [
     {
       title: "Core",
-      description: "Technologies I use to build production websites and web experiences.",
+      description: "Technologies I use daily to build fast, production-ready websites and stores.",
       skills: [
         "HTML",
         "CSS",
@@ -732,8 +1502,8 @@ export const localizedSkillGroups: Record<Language, SkillGroupTranslation[]> = {
       ],
     },
     {
-      title: "Working Knowledge",
-      description: "Tools and technologies I'm actively using to build full-stack applications.",
+      title: "Backend & Data",
+      description: "Tools I actively use to build APIs, databases, and full-stack applications.",
       skills: [
         "Node.js",
         "Express",
@@ -747,14 +1517,15 @@ export const localizedSkillGroups: Record<Language, SkillGroupTranslation[]> = {
     },
     {
       title: "Exploring",
-      description: "Technologies I'm currently learning and experimenting with.",
+      description: "Areas I am continuing to explore for automation and smarter workflows.",
       skills: ["Python", "AI", "Automation", "n8n"],
     },
   ],
-  ar: [
+
+  fr: [
     {
-      title: "التقنيات الأساسية (Core)",
-      description: "التقنيات اليومية التي أعتمد عليها لبناء مواقع إلكترونية احترافية وسريعة في بيئة الإنتاج.",
+      title: "Cœur de métier",
+      description: "Les technologies que j'utilise chaque jour pour livrer des sites et boutiques en production.",
       skills: [
         "HTML",
         "CSS",
@@ -768,8 +1539,8 @@ export const localizedSkillGroups: Record<Language, SkillGroupTranslation[]> = {
       ],
     },
     {
-      title: "تطبيقات متكاملة (Working Knowledge)",
-      description: "أدوات وقواعد بيانات أستخدمها بنشاط لبناء أنظمة Full-Stack متصلة ومعالجة واجهات الـ API.",
+      title: "Backend & Données",
+      description: "Les outils que j'utilise activement pour développer des APIs, bases de données et systèmes complets.",
       skills: [
         "Node.js",
         "Express",
@@ -782,8 +1553,45 @@ export const localizedSkillGroups: Record<Language, SkillGroupTranslation[]> = {
       ],
     },
     {
-      title: "استكشاف وتطوير (Exploring)",
-      description: "تقنيات وأدوات أتعلمها وأدمجها في أتمتة العمليات والأنظمة الذكية.",
+      title: "Exploration",
+      description: "Les technologies que j'approfondis pour l'automatisation et les workflows avancés.",
+      skills: ["Python", "AI", "Automation", "n8n"],
+    },
+  ],
+
+  ar: [
+    {
+      title: "الأساسيات (Core)",
+      description: "التقنيات اللي نخدم بيها كل يوم باش نبني مواقع ومتاجر سريعة ومضمونة.",
+      skills: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "WordPress",
+        "WooCommerce",
+      ],
+    },
+    {
+      title: "السيرفر وقواعد البيانات",
+      description: "أدوات نخدم بيها في بناء الـ APIs، ربط قواعد البيانات، وتطوير تطبيقات Full-Stack.",
+      skills: [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "REST APIs",
+        "Supabase",
+        "Git",
+        "GitHub",
+      ],
+    },
+    {
+      title: "تطوير وأتمتة",
+      description: "مجالات راني نتوسع فيها باستمرار لتسريع الشغل وأتمتة المهام.",
       skills: ["Python", "AI", "Automation", "n8n"],
     },
   ],

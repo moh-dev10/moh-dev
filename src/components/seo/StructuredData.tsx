@@ -53,7 +53,7 @@ export default function StructuredData() {
     alternateName: ["Moh Dev Portfolio", "Moh.Dev"],
     description:
       "Official portfolio of Moh Dev — Full-Stack Web Developer building modern websites, eCommerce platforms, and custom web solutions.",
-    inLanguage: ["en", "ar"],
+    inLanguage: ["en", "fr", "ar"],
     author: {
       "@id": `${siteUrl}/#person`,
     },

@@ -42,7 +42,7 @@ export default function Navbar() {
           href="#hero"
           onClick={handleLogoClick}
           className="shrink-0 transition-opacity hover:opacity-85"
-          aria-label="Moh.Dev - Back to top"
+          aria-label={t.nav.backToTop}
         >
           <BrandLogo variant="full" size="sm" />
         </a>

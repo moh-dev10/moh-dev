@@ -1,31 +1,37 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function NotFound() {
+  const { t, isRTL } = useLanguage();
+  const BackArrow = isRTL ? ArrowRight : ArrowLeft;
+
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-24 text-center">
       <div className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-1 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-        404 — Not Found
+        {t.notFound.badge}
       </div>
       <h1 className="mt-6 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
-        Case Study or Page Not Found
+        {t.notFound.title}
       </h1>
       <p className="mt-4 max-w-md text-sm text-[var(--text-muted)]">
-        The requested case study or project does not exist yet or has been moved.
+        {t.notFound.description}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link
           href="/projects"
           className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all hover:-translate-y-0.5 hover:bg-[#F5F5F5]"
         >
-          <ArrowLeft size={14} />
-          <span>All Projects</span>
+          <BackArrow size={14} />
+          <span>{t.notFound.allProjects}</span>
         </Link>
         <Link
           href="/"
           className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[var(--foreground)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
         >
-          <span>Return Home</span>
+          <span>{t.notFound.returnHome}</span>
         </Link>
       </div>
     </div>

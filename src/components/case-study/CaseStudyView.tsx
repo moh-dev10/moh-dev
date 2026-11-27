@@ -25,7 +25,7 @@ interface CaseStudyViewProps {
 }
 
 export default function CaseStudyView({ slug }: CaseStudyViewProps) {
-  const { language, isRTL } = useLanguage();
+  const { language, isRTL, t } = useLanguage();
   const data: CaseStudyData | null = getCaseStudy(slug, language);
 
   if (!data) {
@@ -64,7 +64,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
               size={14}
               className="transition-transform duration-200 group-hover:-translate-x-1 rtl:group-hover:translate-x-1"
             />
-            <span>{isRTL ? "العودة إلى كافة المشاريع" : "Back to all projects"}</span>
+            <span>{t.caseStudy.backToAll}</span>
           </Link>
 
           <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
@@ -122,7 +122,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                     focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]
                   "
                 >
-                  <span>{isRTL ? "زيارة الموقع الحي" : "Visit Live Platform"}</span>
+                  <span>{t.caseStudy.visitLive}</span>
                   <ExternalLink
                     size={14}
                     className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
@@ -140,7 +140,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                   hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]
                 "
               >
-                <span>{isRTL ? "استكشاف دراسة الحالة" : "Explore Case Study"}</span>
+                <span>{t.caseStudy.exploreCaseStudy}</span>
               </a>
             </div>
           </motion.div>
@@ -163,8 +163,8 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
               />
             </div>
             <div className="flex flex-wrap items-center justify-between border-t border-[var(--border)] bg-[var(--surface-muted)]/80 px-4 py-3 text-xs text-[var(--text-muted)] backdrop-blur-sm sm:px-6">
-              <span className="font-mono">{isRTL ? "واجهة دارنا الشاملة: لوحة التحكم والشاشات المتجاوبة" : "DARNA Architecture: Management Dashboard & Responsive Surfaces"}</span>
-              <span className="font-mono text-[11px] text-[var(--accent)]">Production Verified</span>
+              <span className="font-mono">{t.caseStudy.heroCaption}</span>
+              <span className="font-mono text-[11px] text-[var(--accent)]">{t.caseStudy.productionVerified}</span>
             </div>
           </motion.div>
         </header>
@@ -175,10 +175,10 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
             <div>
               <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
                 <Compass size={14} />
-                <span>{isRTL ? "القسم ب • نظرة عامة" : "Section B • Overview"}</span>
+                <span>{t.caseStudy.sectionOverview}</span>
               </div>
               <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-                {isRTL ? "مهمة المشروع والجمهور المستهدف" : "System Purpose & Target Audience"}
+                {t.caseStudy.overviewTitle}
               </h2>
 
               <p className="mt-6 text-base leading-relaxed text-[var(--foreground)]/90 sm:text-lg sm:leading-relaxed">
@@ -188,7 +188,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
               <div className="mt-8 space-y-6">
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6">
                   <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-                    {isRTL ? "الهدف الأساسي للنظام" : "Primary Objective"}
+                    {t.caseStudy.primaryObjective}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {data.overview.purpose}
@@ -197,7 +197,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
 
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6">
                   <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-                    {isRTL ? "الفئات المستفيدة والمستخدمون" : "Target Audience & Users"}
+                    {t.caseStudy.targetAudience}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {data.overview.targetAudience}
@@ -211,9 +211,9 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
               <div className="sticky top-28 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 sm:p-8">
                 <div className="mb-5 flex items-center justify-between border-b border-[var(--border)] pb-4">
                   <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
-                    {isRTL ? "المواصفات التقنية" : "Technical Specifications"}
+                    {t.caseStudy.technicalSpecs}
                   </span>
-                  <span className="font-mono text-[10px] text-[var(--text-muted)]">SYSTEM V1.0</span>
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">{t.caseStudy.systemVersion}</span>
                 </div>
 
                 <dl className="divide-y divide-[var(--border)]">
@@ -233,7 +233,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         <section className="mb-20 scroll-mt-28 border-t border-[var(--border)] pt-16 md:mb-28">
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <Zap size={14} />
-            <span>{isRTL ? "القسم ج • التحديات السوقية" : "Section C • The Challenge"}</span>
+            <span>{t.caseStudy.sectionChallenge}</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
             {data.challenge.title}
@@ -270,7 +270,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         <section className="mb-20 scroll-mt-28 border-t border-[var(--border)] pt-16 md:mb-28">
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <Layers size={14} />
-            <span>{isRTL ? "القسم د • الحل المبتكر" : "Section D • The Solution"}</span>
+            <span>{t.caseStudy.sectionSolution}</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
             {data.solution.title}
@@ -304,7 +304,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         <section className="mb-20 scroll-mt-28 border-t border-[var(--border)] pt-16 md:mb-28">
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <Cpu size={14} />
-            <span>{isRTL ? "القسم هـ • البنية المعمارية" : "Section E • Technical Architecture"}</span>
+            <span>{t.caseStudy.sectionArchitecture}</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
             {data.architecture.title}
@@ -346,7 +346,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
           {/* Architecture Decisions */}
           <div className="mt-12">
             <h3 className="text-lg font-semibold text-[var(--foreground)]">
-              {isRTL ? "القرارات الهندسية والمبررات التقنية" : "Key Architectural Decisions & Trade-Offs"}
+              {t.caseStudy.keyDecisions}
             </h3>
 
             <div className="mt-6 space-y-4">
@@ -371,16 +371,14 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         <section className="mb-20 scroll-mt-28 border-t border-[var(--border)] pt-16 md:mb-28">
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <CheckCircle2 size={14} />
-            <span>{isRTL ? "القسم و • الميزات وحالة الإنجاز" : "Section F • Key Features & Status"}</span>
+            <span>{t.caseStudy.sectionFeatures}</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-            {isRTL ? "أهم وظائف وميزات النظام وحالة الجاهزية" : "Key Architectural Features & Readiness"}
+            {t.caseStudy.featuresTitle}
           </h2>
 
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-muted)]">
-            {isRTL
-              ? "تفصيل دقيق لوظائف المنظومة، مع تمييز صريح بين الميزات المكتملة والمستقرة في بيئة الإنتاج، والأهداف المعمارية المجدولة للتوسع."
-              : "A transparent breakdown of system capabilities, explicitly distinguishing completed production features from architectural targets."}
+            {t.caseStudy.featuresSubtitle}
           </p>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -406,12 +404,8 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                       />
                       <span>
                         {isTarget
-                          ? isRTL
-                            ? "هدف معماري مستهدف"
-                            : "Architectural Target"
-                          : isRTL
-                          ? "مكتمل في الإنتاج"
-                          : "Completed in Production"}
+                          ? t.caseStudy.statusTarget
+                          : t.caseStudy.statusCompleted}
                       </span>
                     </span>
 
@@ -435,16 +429,14 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         <section className="mb-20 scroll-mt-28 border-t border-[var(--border)] pt-16 md:mb-28">
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <BarChart3 size={14} />
-            <span>{isRTL ? "القسم ز • منهجية التطوير" : "Section G • Engineering Process"}</span>
+            <span>{t.caseStudy.sectionProcess}</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-            {isRTL ? "مراحل الهندسة والبناء خطوة بخطوة" : "Engineering & Delivery Roadmap"}
+            {t.caseStudy.processTitle}
           </h2>
 
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-muted)]">
-            {isRTL
-              ? "الخطوات المنهجية التي اتبعتها لتحويل المتطلبات المعقدة إلى نظام متكامل ومستقر للتشغيل التجاري."
-              : "The methodical roadmap taken from domain discovery to a hardened, production-ready operational system."}
+            {t.caseStudy.processSubtitle}
           </p>
 
           <div className="mt-10 space-y-6">
@@ -473,7 +465,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
         <section className="mb-20 scroll-mt-28 border-t border-[var(--border)] pt-16 md:mb-28">
           <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <Globe2 size={14} />
-            <span>{isRTL ? "القسم ح • المعاينة البصرية" : "Section H • Visual Showcase"}</span>
+            <span>{t.caseStudy.sectionShowcase}</span>
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
             {data.showcase.title}
@@ -518,7 +510,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
               <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-                    {isRTL ? "المشروع التالي" : "Next Project"}
+                    {t.caseStudy.nextProject}
                   </span>
                   <h3 className="mt-2 text-2xl font-bold text-[var(--foreground)] sm:text-3xl">
                     {data.nextProject.title}
@@ -540,7 +532,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                     "
                   >
                     <BackArrow size={14} />
-                    <span>{isRTL ? "كافة المشاريع" : "All Projects"}</span>
+                    <span>{t.caseStudy.allProjects}</span>
                   </Link>
 
                   <Link
@@ -553,7 +545,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
                       hover:-translate-y-0.5 hover:border-[#F5F5F5] hover:bg-[#F5F5F5]
                     "
                   >
-                    <span>{isRTL ? "استعراض المشروع" : "View Project"}</span>
+                    <span>{t.caseStudy.viewProject}</span>
                     <NextArrow
                       size={14}
                       className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
@@ -570,7 +562,7 @@ export default function CaseStudyView({ slug }: CaseStudyViewProps) {
               className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#08090B] transition-all hover:-translate-y-0.5 hover:bg-[#F5F5F5]"
             >
               <BackArrow size={14} />
-              <span>{isRTL ? "العودة لكافة المشاريع" : "Return to all projects"}</span>
+              <span>{t.caseStudy.returnToAll}</span>
             </Link>
           </nav>
         )}

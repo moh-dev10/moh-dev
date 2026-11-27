@@ -98,6 +98,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       en: "/?lang=en",
+      fr: "/?lang=fr",
       ar: "/?lang=ar",
     },
   },
@@ -124,7 +125,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["ar_DZ"],
+    alternateLocale: ["fr_DZ", "ar_DZ"],
     url: siteUrl,
     title: "Moh Dev | Full-Stack Web Developer",
     description:

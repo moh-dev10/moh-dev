@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `/projects/${slug}`,
       languages: {
         en: `/projects/${slug}?lang=en`,
+        fr: `/projects/${slug}?lang=fr`,
         ar: `/projects/${slug}?lang=ar`,
       },
     },

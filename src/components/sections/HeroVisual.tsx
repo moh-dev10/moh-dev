@@ -69,7 +69,7 @@ export default function HeroVisual() {
                   </div>
 
                   <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                    {isRTL ? "مطور ومبرمج ويب" : "Web Developer"}
+                    {t.hero.visual.role}
                   </p>
                 </div>
               </div>

@@ -50,7 +50,7 @@ export default function MobileMenu() {
     <div className="md:hidden">
       <button
         type="button"
-        aria-label={isMenuOpen ? (isRTL ? "إغلاق القائمة" : "Close Menu") : (isRTL ? "فتح القائمة" : "Open Menu")}
+        aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
         aria-expanded={isMenuOpen}
         onClick={() => setIsMenuOpen((prev) => !prev)}
         className="group flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border)] transition-colors duration-200 hover:border-accent"

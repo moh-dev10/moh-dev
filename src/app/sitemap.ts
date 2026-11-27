@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: {
       languages: {
         en: `${siteUrl}/projects/${slug}?lang=en`,
+        fr: `${siteUrl}/projects/${slug}?lang=fr`,
         ar: `${siteUrl}/projects/${slug}?lang=ar`,
       },
     },
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           en: `${siteUrl}/?lang=en`,
+          fr: `${siteUrl}/?lang=fr`,
           ar: `${siteUrl}/?lang=ar`,
         },
       },
@@ -47,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: {
           en: `${siteUrl}/projects?lang=en`,
+          fr: `${siteUrl}/projects?lang=fr`,
           ar: `${siteUrl}/projects?lang=ar`,
         },
       },

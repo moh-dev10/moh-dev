@@ -1,3 +1,5 @@
+import type { Language } from "@/data/translations";
+
 export type ProjectStatus = "completed" | "target";
 
 export interface CaseStudyFeature {
@@ -77,7 +79,7 @@ export interface CaseStudyData {
   };
 }
 
-export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
+export const caseStudies: Record<Language, Record<string, CaseStudyData>> = {
   en: {
     darna: {
       slug: "darna",
@@ -92,11 +94,11 @@ export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
       liveUrl: "https://darna.wldelroudjishoes.com",
       overview: {
         summary:
-          "DARNA is an end-to-end e-commerce solution engineered for the Algerian market. It pairs a high-velocity, mobile-first product landing page with a custom WordPress backend dashboard that centralizes cash-on-delivery (COD) orders, 58-wilaya shipping tariffs, courier fulfillment workflows, and multi-channel marketing tracking.",
+          "DARNA is an end-to-end e-commerce solution built for the Algerian market. It pairs a fast, mobile-first product landing page with a custom WordPress backend dashboard that centralizes cash-on-delivery (COD) orders, 58-wilaya shipping tariffs, courier fulfillment workflows, and multi-channel marketing tracking.",
         purpose:
-          "Provide Algerian retail merchants with an ultra-fast purchasing experience that eliminates checkout abandonment while consolidating fragmented operational tasks (order confirmation, courier dispatch, and wilaya shipping rates) into a single unified control center.",
+          "Give Algerian retail merchants a friction-free purchasing page that reduces checkout drop-offs while bringing order confirmation, courier dispatch, and wilaya shipping rates into one control center.",
         targetAudience:
-          "Algerian e-commerce operators running direct-response marketing campaigns on social media, requiring robust COD management across all 58 national wilayas.",
+          "Algerian e-commerce operators running social media ad campaigns who need reliable COD management across all 58 wilayas.",
         specs: [
           { label: "Architecture", value: "Custom WordPress Plugin & Theme" },
           { label: "Frontend", value: "JavaScript · Tailwind CSS" },
@@ -107,102 +109,102 @@ export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
       challenge: {
         title: "The Operational Reality of Algerian E-Commerce",
         context:
-          "Operating an e-commerce brand in Algeria presents distinct technical and logistical hurdles that generic global platforms like standard WooCommerce or Shopify cannot resolve out-of-the-box.",
+          "Selling online in Algeria comes with specific operational and delivery requirements that default global platforms do not handle cleanly out of the box.",
         points: [
           {
             title: "Dominance of Cash-on-Delivery (COD)",
             description:
-              "Online shoppers overwhelmingly rely on Cash-on-Delivery. Traditional multi-step checkout funnels with carts and billing addresses introduce friction and lead to heavy bounce rates on mobile networks.",
+              "Online buyers overwhelmingly pay on delivery. Standard multi-step carts and billing screens add unnecessary friction on mobile networks.",
           },
           {
             title: "58-Wilaya Pricing & Delivery Discrepancies",
             description:
-              "Shipping rates differ widely between home delivery (à domicile) and office pickup (stop-desk) across 58 wilayas and hundreds of municipalities. Managing flat rates or manually calculating fees causes revenue loss.",
+              "Shipping rates vary between home delivery (à domicile) and office pickup (stop-desk) across 58 wilayas. Flat pricing leads to unexpected delivery losses.",
           },
           {
             title: "Logistics Fragmentation",
             description:
-              "Merchants frequently switch between or combine local delivery courier services to ensure coverage, requiring a clean abstraction layer rather than tight coupling to one proprietary courier API.",
+              "Merchants often work with multiple local couriers to cover all regions, requiring a decoupled adapter structure rather than locking into one carrier API.",
           },
           {
             title: "Ad Attribution Gaps in COD Cycles",
             description:
-              "Running ad campaigns across Meta, TikTok, and Google requires precise conversion event triggers at the exact moment an order is confirmed, avoiding duplicate submissions from mobile refresh habits.",
+              "Campaigns on Meta, TikTok, and Google need accurate purchase event triggers when an order is genuinely submitted, without duplicate firing on page reloads.",
           },
         ],
       },
       solution: {
-        title: "A Purpose-Built Architecture for Maximum Speed & Operational Control",
+        title: "A Purpose-Built Architecture for Speed & Operational Control",
         summary:
-          "Rather than stacking dozens of heavy third-party plugins that degrade page performance, DARNA was engineered as a custom WordPress solution. The system separates the customer-facing landing page from the administrative operations dashboard.",
+          "Instead of stacking heavy third-party plugins that slow pages down, DARNA was engineered as a custom WordPress solution separating the customer landing page from the back-office dashboard.",
         pillars: [
           {
             tag: "Checkout UX",
             title: "1-Click Direct Order Flow",
             description:
-              "Replaced standard e-commerce cart pages with an instant, single-step ordering form. Visitors select product options, pick their wilaya, and see updated delivery fees immediately without full-page reloads.",
+              "Replaced traditional cart pages with an instant single-step form. Visitors pick product options and their wilaya, seeing updated delivery costs immediately with zero page reload.",
           },
           {
             tag: "Back Office",
             title: "Custom Operations Dashboard",
             description:
-              "Built a dedicated administrative interface inside WordPress to view incoming orders, update call verification states, inspect delivery tracking statuses, and filter by courier.",
+              "Built a dedicated admin panel inside WordPress to review incoming orders, update confirmation call states, track shipments, and filter by courier.",
           },
           {
             tag: "Data Structure",
             title: "58-Wilaya Hierarchical Matrix",
             description:
-              "Structured national postal and wilaya data with dual tariff tracking (home delivery vs pickup point), enabling exact shipping cost calculations across all Algerian territories.",
+              "Structured national wilaya data with dual pricing (home delivery vs stop-desk pickup) for accurate fee calculation across all territories.",
           },
           {
             tag: "Attribution",
             title: "Synchronized Event Tracking",
             description:
-              "Integrated Meta Pixel, TikTok Pixel, and Google Tracking to fire unified purchase and lead events immediately upon validated order submission.",
+              "Integrated Meta Pixel, TikTok Pixel, and Google Tracking to fire clean conversion events upon validated order submission.",
           },
         ],
       },
       architecture: {
         title: "Technical Architecture & System Design",
         description:
-          "The architectural approach prioritizes lightweight execution, security against duplicate submissions, and maintainable data contracts.",
+          "The system prioritizes fast load times on 4G connections, protection against duplicate orders, and clean data contracts.",
         techStack: [
           {
             category: "Core Platform",
             items: ["WordPress (Custom CMS Core)", "PHP 8.x Architecture", "Custom WordPress Plugin Structure"],
-            note: "Built without third-party page builders to guarantee fast initial render.",
+            note: "Built without bloated page builders for fast first render.",
           },
           {
             category: "Client & UI",
             items: ["Tailwind CSS", "Modern Vanilla JavaScript", "Responsive Mobile-First Layout"],
-            note: "Optimized for 4G mobile connections with minimal asset bundle footprint.",
+            note: "Light asset footprint tailored to mobile 4G networks.",
           },
           {
             category: "APIs & Data",
             items: ["WordPress REST API", "Courier Integration Interface", "Wilaya JSON Pricing Matrix"],
-            note: "Asynchronous order dispatch with client-side form validation.",
+            note: "Asynchronous order submission with client-side validation.",
           },
           {
             category: "Tracking & Pixels",
             items: ["Meta Conversions / Pixel", "TikTok Pixel Integration", "Google Tracking Tag"],
-            note: "Deduplicated order confirmation event triggers.",
+            note: "Deduplicated confirmation triggers.",
           },
         ],
         decisions: [
           {
             title: "Custom Plugin Architecture vs. Generic Plugins",
             reason:
-              "Off-the-shelf checkout plugins introduce heavy database queries and bloated JavaScript. Writing a custom plugin kept the database footprint minimal, allowed exact COD status lifecycles, and prevented update conflicts.",
+              "Generic checkout add-ons add slow database queries and heavy scripts. A custom plugin keeps queries minimal, supports exact COD workflows, and avoids update conflicts.",
           },
           {
             title: "Decoupled Shipping Gateway Abstraction",
             reason:
-              "Created a modular adapter interface designed so delivery courier APIs can be plugged in without refactoring core order management logic.",
+              "Designed a modular adapter interface so courier APIs can be added or swapped without rewriting core order management logic.",
           },
           {
             title: "Client-Side Wilaya Calculation with Server Verification",
             reason:
-              "Instant dynamic delivery cost updates occur immediately as the user picks their wilaya on mobile, then verified securely on the server prior to order commitment.",
+              "Buyers see delivery fees update instantly on mobile, while totals are verified on the server before saving the order.",
           },
         ],
       },
@@ -210,37 +212,37 @@ export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
         {
           title: "Single-Step COD Checkout Form",
           description:
-            "Streamlined ordering form directly on the product landing page with real-time wilaya selection and automatic delivery fee calculation.",
+            "Direct ordering form on the product landing page with instant wilaya selection and automatic shipping fee calculation.",
           status: "Completed",
         },
         {
           title: "Centralized Order Management Dashboard",
           description:
-            "Custom administrative table to manage orders, customer contact info, delivery addresses, and payment confirmation statuses.",
+            "Custom admin table to track incoming orders, customer details, delivery addresses, and confirmation status.",
           status: "Completed",
         },
         {
           title: "58-Wilaya National Tariff Matrix",
           description:
-            "Structured administrative pricing engine supporting distinct home-delivery and stop-desk delivery fees for every Algerian wilaya.",
+            "Pricing table supporting separate home-delivery and stop-desk pickup rates for all 58 Algerian wilayas.",
           status: "Completed",
         },
         {
           title: "Multi-Platform Pixel Tracking",
           description:
-            "Native tracking integration with Meta Pixel, TikTok Pixel, and Google Tracking tags firing verified purchase events.",
+            "Built-in integration for Meta Pixel, TikTok Pixel, and Google Tracking firing verified conversion events.",
           status: "Completed",
         },
         {
           title: "Scalable Multi-Carrier Gateway",
           description:
-            "Architectural integration gateway designed with modular adapters to scale toward 80+ courier providers across Algeria as operations expand.",
+            "Modular adapter architecture designed to scale toward 80+ Algerian courier providers as delivery volume grows.",
           status: "Architectural Target",
         },
         {
           title: "Order Lifecycle & Return Status Tracking",
           description:
-            "Status management for shipments transitioning between Pending, Confirmed, Shipped, Delivered, and Returned.",
+            "Clear status tracking across Pending, Confirmed, Shipped, Delivered, and Returned orders.",
           status: "Completed",
         },
       ],
@@ -249,42 +251,42 @@ export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
           step: "01",
           title: "Workflow Discovery & Local Market Mapping",
           description:
-            "Analyzed Algerian customer ordering behaviors on mobile devices and mapped out the exact operational flow required by merchants: from social media ad click to call confirmation and delivery dispatch.",
+            "Studied mobile buyer habits in Algeria and mapped the real merchant workflow from social ad click to phone confirmation and dispatch.",
         },
         {
           step: "02",
           title: "Custom Plugin Architecture & Data Modeling",
           description:
-            "Architected a custom WordPress plugin to register custom post types and lightweight database tables, avoiding the database overhead of full multi-vendor eCommerce suites.",
+            "Structured a custom WordPress plugin with lightweight tables to keep order storage fast and predictable.",
         },
         {
           step: "03",
           title: "Shipping Matrix & Form Engineering",
           description:
-            "Developed the hierarchical 58-wilaya data structure and wired client-side selection with dynamic pricing recalculation, ensuring zero page reload latency for shoppers.",
+            "Built the 58-wilaya rate matrix and wired instant client-side price updates with zero reload delay.",
         },
         {
           step: "04",
           title: "Dashboard Construction & Courier Adapter Layer",
           description:
-            "Constructed the administrative orders panel with status toggles, courier assignment hooks, and designed the extensible adapter pattern for future carrier integrations.",
+            "Built the back-office orders interface and defined the extensible adapter pattern for multi-carrier connections.",
         },
         {
           step: "05",
           title: "Tracking Synchronization & Performance Hardening",
           description:
-            "Wired Meta and TikTok conversion events, audited asset delivery for fast performance on real 4G networks, and verified order submissions end-to-end.",
+            "Tested Meta and TikTok events, optimized loading on real 4G devices, and verified end-to-end order submission.",
         },
       ],
       showcase: {
         title: "System Interface & Workflow Showcase",
         description:
-          "Real visual captures demonstrating the unified operations dashboard, shipping pricing configuration, and mobile-optimized customer landing page.",
+          "Actual screenshots showing the centralized orders dashboard, 58-wilaya rate management, and mobile landing page.",
         items: [
           {
             url: "/projects/darna.webp",
             caption:
-              "The complete ecosystem: Centralized administrative tablet dashboard with metrics and orders table, paired with mobile 58-wilaya shipping management and landing page.",
+              "Complete ecosystem: centralized admin tablet dashboard paired with mobile 58-wilaya shipping rates and direct order page.",
             tag: "Complete Ecosystem Overview",
           },
         ],
@@ -296,213 +298,433 @@ export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
       },
     },
   },
-  ar: {
+
+  fr: {
     darna: {
       slug: "darna",
       projectSlug: "darna",
       title: "DARNA",
-      subtitle: "صفحة هبوط مخصصة للتحويل ونظام إدارة لوجستيات التجارة الإلكترونية الجزائرية",
-      category: "نظام إدارة التجارة الإلكترونية",
+      subtitle: "Page de vente orientée conversion & moteur logistique algérien sur mesure",
+      category: "Système E-Commerce & Gestion",
       year: "2026",
-      role: "تطوير شامل وهندسة برمجية (Full-Stack Architecture)",
-      timeline: "مكتمل وجاهز للإنتاج",
+      role: "Développement Full-Stack & Architecture",
+      timeline: "Livré & en production",
       heroImage: "/projects/darna.webp",
       liveUrl: "https://darna.wldelroudjishoes.com",
       overview: {
         summary:
-          "مشروع DARNA هو حل تقني متكامل للتجارة الإلكترونية مصمم خصيصاً لخصوصيات السوق الجزائري. يجمع بين صفحة هبوط سريعة وموجهة للهواتف لتحقيق أعلى معدل تحويل، ولوحة تحكم مخصصة مبنية على WordPress تجمع إدارة طلبات الدفع عند الاستلام (COD)، وأسعار التوصيل عبر 58 ولاية، وعمليات الشحن، وتتبع الحملات الإعلانية.",
+          "DARNA est une solution e-commerce complète conçue pour le marché algérien. Elle associe une page produit mobile-first très rapide à un tableau de bord WordPress sur mesure centralisant les commandes en paiement à la livraison (COD), les tarifs des 58 wilayas, le suivi des expéditions et les pixels publicitaires.",
         purpose:
-          "تمكين أصحاب المتاجر الجزائرية من تجربة طلب فورية ومبسطة للزبائن تمنع هجر سلة الشراء، مع توفير مركز تحكم مركزي لإدارة الطلبيات وتأكيد المكالمات وحساب تكاليف الشحن تلقائياً.",
+          "Offrir aux commerçants algériens un parcours d'achat instantané qui réduit l'abandon de commande, tout en réunissant confirmation téléphonique, gestion des livreurs et frais de livraison dans un seul espace.",
         targetAudience:
-          "أصحاب مشاريع التجارة الإلكترونية في الجزائر الذين يعتمدون على إعلانات السوشيال ميديا ويديرون مبيعات الدفع عند الاستلام عبر مختلف الولايات.",
+          "E-commerçants en Algérie qui lancent des campagnes sur les réseaux sociaux et gèrent leurs commandes COD à travers les 58 wilayas.",
         specs: [
-          { label: "البنية البرمجية", value: "إضافة وقالب مخصص لـ WordPress" },
-          { label: "الواجهة الأمامية", value: "JavaScript · Tailwind CSS" },
-          { label: "الواجهة الخلفية", value: "PHP · REST API" },
-          { label: "النطاق اللوجستي", value: "58 ولاية جزائرية (المنزل والمكتب)" },
+          { label: "Architecture", value: "Plugin & thème WordPress sur mesure" },
+          { label: "Frontend", value: "JavaScript · Tailwind CSS" },
+          { label: "Backend", value: "PHP · REST API" },
+          { label: "Couverture", value: "58 wilayas algériennes (Domicile & Stop-Desk)" },
         ],
       },
       challenge: {
-        title: "التحديات الواقعية للتجارة الإلكترونية في الجزائر",
+        title: "Les contraintes réelles du e-commerce en Algérie",
         context:
-          "تتميز السوق الجزائرية بمتطلبات تشغيلية خاصة تجعل المنصات العالمية الجاهزة غير متوافقة بشكل كامل مع الواقع الميداني.",
+          "Vendre en ligne en Algérie impose des réalités logistiques et de paiement que les plateformes génériques internationales ne couvrent pas efficacement par défaut.",
         points: [
           {
-            title: "هيمنة الدفع عند الاستلام (Cash on Delivery)",
+            title: "Prédominance du paiement à la livraison (COD)",
             description:
-              "يعتمد المشترون عبر الإنترنت في الجزائر بشكل كلي على الدفع عند الاستلام. تدفقات الشراء التقليدية متعددة الخطوات التي تتطلب إنشاء حساب وسلة شراء تسبب انسحاب الزبائن على شبكات الهاتف المحمول.",
+              "La grande majorité des acheteurs paie à la réception. Les tunnels classiques avec panier et étapes multiples freinent fortement la conversion sur mobile.",
           },
           {
-            title: "تباين أسعار الشحن عبر 58 ولاية",
+            title: "Écarts de tarifs sur les 58 wilayas",
             description:
-              "تختلف كلفة التوصيل بشكل كبير بين التوصيل إلى باب المنزل (à domicile) والاستلام من المكتب (Stop-Desk) بحسب كل ولاية وبلدية، مما يتطلب نظام تسعير ديناميكي ودقيق لتجنب خسائر الشحن.",
+              "Les frais varient selon la wilaya et entre livraison à domicile ou retrait en bureau (Stop-Desk). Un tarif unique fausse les marges.",
           },
           {
-            title: "تعدد شركات التوصيل وتشتتها",
+            title: "Multiplication des sociétés de livraison",
             description:
-              "يضطر التاجر إلى التعامل مع شركات توصيل متعددة لتغطية كافة المناطق، مما استدعى تصميماً معمارياً يعزل آلية الطلبات عن واجهات الشركات المنفردة لسهولة الربط.",
+              "Les marchands combinent souvent plusieurs livreurs locaux selon les zones, ce qui demande une couche d'abstraction plutôt qu'un couplage rigide à une seule API.",
           },
           {
-            title: "فجوات تتبع الحملات الإعلانية في دورة الـ COD",
+            title: "Fiabilité du suivi publicitaire",
             description:
-              "ضرورة ربط بكسلات إعلانات Meta وTikTok وGoogle بلحظة إرسال الطلب الموثوقة لمنع تكرار الإرسال وتأكيد دقة تتبع عائد الاستثمار الإعلاني.",
+              "Les campagnes Meta, TikTok et Google exigent des événements d'achat déclenchés exactement à la validation de commande, sans doublons lors d'un rafraîchissement.",
           },
         ],
       },
       solution: {
-        title: "بنية برمجية مخصصة لتحقيق أعلى سرعة واستقرار تشغيلي",
+        title: "Une architecture dédiée à la vitesse et au contrôle opérationnel",
         summary:
-          "بدلاً من تثبيت عشرات الإضافات الجاهزة التي تبطئ سرعة تحميل الموقع، تم تطوير DARNA كبنية برمجية مخصصة تفصل تجربة الشراء للعميل عن لوحة إدارة العمليات الداخلية.",
+          "Plutôt que d'empiler des extensions lourdes qui ralentissent le site, DARNA repose sur une architecture WordPress sur mesure séparant la page client de l'interface de gestion.",
         pillars: [
           {
-            tag: "تجربة الشراء",
-            title: "نموذج طلب مباشر وسريع بضغطة واحدة",
+            tag: "UX Commande",
+            title: "Formulaire direct en 1 étape",
             description:
-              "استبدال سلة الشراء التقليدية باستمارة سريعة في نفس الصفحة، تسمح باختيار خيارات المنتج، الولاية، والبلدية مع تحديث سعر التوصيل فوراً بدون إعادة تحميل الصفحة.",
+              "Remplacement du panier classique par un formulaire instantané sur la page produit : le client choisit son modèle, sa wilaya et voit le total exact immédiatement.",
           },
           {
-            tag: "إدارة العمليات",
-            title: "لوحة تحكم إدارية مخصصة",
+            tag: "Back-Office",
+            title: "Tableau de bord des opérations",
             description:
-              "واجهة مخصصة داخل لوحة التحكم تمكن التاجر وفريقه من مراجعة الطلبات الواردة، تتبع حالات الاتصال والتأكيد، وإدارة حالات الشحن بكفاءة.",
+              "Interface d'administration intégrée à WordPress pour consulter les commandes entrantes, noter la confirmation téléphonique, suivre les colis et filtrer par livreur.",
           },
           {
-            tag: "هندسة البيانات",
-            title: "مصفوفة أسعار لـ 58 ولاية جزائرية",
+            tag: "Données",
+            title: "Grille tarifaire des 58 wilayas",
             description:
-              "هيكلة بيانات جغرافية منظمة تتضمن تسعير التوصيل للمنزل والمكتب لكل ولاية، مما يضمن حساباً آلياً دقيقاً لتكلفة الشحن.",
+              "Structure de données nationale avec double tarification (domicile et Stop-Desk) permettant un calcul automatique exact partout en Algérie.",
           },
           {
-            tag: "التتبع الإعلاني",
-            title: "مزامنة بكسلات التتبع التسويقي",
+            tag: "Tracking",
+            title: "Suivi publicitaire synchronisé",
             description:
-              "تكامل برمجي مع Meta Pixel وTikTok Pixel وGoogle Tracking لإطلاق أحداث الشراء والعملاء المحتملين فور التحقق من صحة الطلب.",
+              "Intégration native de Meta Pixel, TikTok Pixel et Google Tracking déclenchée uniquement sur commande validée.",
           },
         ],
       },
       architecture: {
-        title: "البنية المعمارية والقرارات التقنية",
+        title: "Architecture technique & conception",
         description:
-          "يركز النهج المعماري على الأداء الفائق، أمان تدفق الطلبات، وقابلية التوسع دون الاعتماد على مكتبات غير ضرورية.",
+          "L'architecture privilégie la légèreté sur réseau 4G, la protection contre les doubles soumissions et la clarté du code.",
         techStack: [
           {
-            category: "المنصة الأساسية",
-            items: ["WordPress مخصص", "بنية PHP 8.x الحديثة", "إضافة مخصصة بدون أدوات بناء صفحات ثقيلة"],
-            note: "كود برمجي خفيف يضمن أعلى سرعة استجابة على السيرفر.",
+            category: "Cœur système",
+            items: ["WordPress sur mesure", "Architecture PHP 8.x", "Plugin métier dédié"],
+            note: "Développé sans constructeur de pages lourd pour un affichage immédiat.",
           },
           {
-            category: "واجهة المستخدم",
-            items: ["Tailwind CSS", "JavaScript الحديث بدون أطر ثقيلة", "تصميم متوافق مع كافة الهواتف"],
-            note: "محسّن لشبكات الجيل الرابع 4G في الجزائر بحجم ملفات مصغر جداً.",
+            category: "Interface client",
+            items: ["Tailwind CSS", "JavaScript moderne", "Design mobile-first"],
+            note: "Ressources allégées pour les connexions mobiles 4G.",
           },
           {
-            category: "البيانات والـ APIs",
-            items: ["WordPress REST API", "طبقة ربط شركات الشحن", "ملف مصفوفة أسعار الولايات JSON"],
-            note: "إرسال غير متزامن للطلبات مع فحص فوري للبيانات.",
+            category: "APIs & Données",
+            items: ["WordPress REST API", "Interface adaptateur livreurs", "Matrice JSON 58 wilayas"],
+            note: "Envoi asynchrone avec validation instantanée des champs.",
           },
           {
-            category: "أدوات التتبع الإعلاني",
-            items: ["Meta Pixel / Conversions", "TikTok Pixel Integration", "Google Tracking Tag"],
-            note: "معالجة لمنع تكرار تسجيل الطلب عند تحديث الصفحة.",
+            category: "Tracking & Pixels",
+            items: ["Meta Pixel / Conversions", "TikTok Pixel", "Google Tracking Tag"],
+            note: "Déclenchement dédupliqué à la confirmation.",
           },
         ],
         decisions: [
           {
-            title: "بناء إضافة مخصصة بدلاً من الإضافات الجاهزة",
+            title: "Plugin sur mesure vs extensions génériques",
             reason:
-              "تتسبب إضافات الشراء الجاهزة في إبطاء قاعدة البيانات واستدعاء مكتبات ثقيلة. بناء إضافة خاصة حافظ على نظافة قاعدة البيانات وأتاح ضبط مسار الدفع عند الاستلام بدقة.",
+              "Les plugins prêts à l'emploi chargent de nombreux scripts inutiles et alourdissent la base de données. Une extension dédiée garde le système rapide et parfaitement adapté au COD.",
           },
           {
-            title: "تصميم بنية مرنة لشركات التوصيل (Adapter Pattern)",
+            title: "Abstraction des passerelles de livraison",
             reason:
-              "إنشاء طبقة وسيطة تتيح ربط واجهات برمجة تطبيقات شركات الشحن المتعددة دون الحاجة لإعادة كتابة منطق إدارة الطلبيات.",
+              "Mise en place d'une interface modulaire permettant de connecter de nouvelles sociétés de livraison sans modifier le cœur de gestion des commandes.",
           },
           {
-            title: "حساب تسعيرة الشحن فورياً على جهاز المستخدم مع التحقق من السيرفر",
+            title: "Calcul immédiat côté client + vérification serveur",
             reason:
-              "إظهار تكلفة الشحن فور اختيار الولاية دون أي تأخير، والتحقق النهائي على الخادم لمنع أي تلاعب بالأسعار.",
+              "Les frais s'affichent instantanément sur le téléphone du client dès le choix de la wilaya, puis sont vérifiés côté serveur avant enregistrement.",
           },
         ],
       },
       keyFeatures: [
         {
-          title: "استمارة طلب COD بضغطة زر واحدة",
+          title: "Formulaire de commande COD en une étape",
           description:
-            "استمارة مبسطة ومباشرة على صفحة المنتج مع اختيار سلس للولايات وحساب فوري لتكلفة التوصيل.",
+            "Prise de commande directe sur la page produit avec sélection de wilaya et calcul automatique des frais.",
           status: "Completed",
         },
         {
-          title: "لوحة تحكم مركزية لإدارة الطلبات",
+          title: "Tableau de bord centralisé des commandes",
           description:
-            "جدول متقدم لمعاينة الطلبات الواردة، بيانات الزبائن، حالات الاتصال والتأكيد وتتبع التوصيل.",
+            "Vue de gestion dédiée regroupant fiches clients, adresses, statuts d'appel et suivi de livraison.",
           status: "Completed",
         },
         {
-          title: "نظام تسعير شحن 58 ولاية جزائرية",
+          title: "Matrice tarifaire des 58 wilayas",
           description:
-            "محرك تسعير يتيح تحديد أسعار مختلفة للتوصيل إلى المنزل أو استلام المكتب لكل ولاية على حدة.",
+            "Gestion distincte des frais à domicile et Stop-Desk pour chaque wilaya algérienne.",
           status: "Completed",
         },
         {
-          title: "تتبع الحملات الإعلانية متعدد المنصات",
+          title: "Suivi multi-plateformes (Meta, TikTok, Google)",
           description:
-            "ربط مدمج مع بكسل فيسبوك/إنستغرام، تيك توك، وجوجل لتسجيل أحداث الشراء وتفادي التكرار.",
+            "Déclenchement propre des événements de conversion lors de la validation réelle d'une commande.",
           status: "Completed",
         },
         {
-          title: "بنية ربط قابلة للتوسع مع شركات التوصيل",
+          title: "Passerelle multi-transporteurs évolutive",
           description:
-            "هندسة برمجية مهيأة للربط مع ما يصل إلى 80+ شركة توصيل عبر ولايات الجزائر عند توسيع العمليات.",
+            "Architecture d'adaptateurs conçue pour intégrer plus de 80 sociétés de livraison en Algérie selon la croissance.",
           status: "Architectural Target",
         },
         {
-          title: "إدارة دورة حياة الطلب والمردودات",
+          title: "Cycle de vie & gestion des retours",
           description:
-            "متابعة دقيقة لمراحل الطلب: قيد المعالجة، مؤكد، تم الشحن، تم التسليم، أو راجع (مردود).",
+            "Suivi précis des statuts : En attente, Confirmée, Expédiée, Livrée et Retour.",
           status: "Completed",
         },
       ],
       developmentProcess: [
         {
           step: "01",
-          title: "فهم سلوك المشتري الجزائري وتدفق العمليات",
+          title: "Analyse du terrain et du parcours COD",
           description:
-            "تحليل تجربة المستخدم على الهواتف المحمولة وتحديد الخطوات الأساسية التي يحتاجها التاجر: من النقرة على الإعلان وحتى تسليم الطرد واستلام المبلغ.",
+            "Étude du comportement d'achat sur mobile en Algérie, du clic sur la publicité jusqu'à la confirmation téléphonique et l'expédition.",
         },
         {
           step: "02",
-          title: "تطوير الإضافة المخصصة ونمذجة البيانات",
+          title: "Architecture du plugin & modèle de données",
           description:
-            "برمجة إضافة WordPress خاصة لإنشاء جداول مخصصة لحفظ الطلبات بسرعة، متجنبةً استعلامات قواعد البيانات الثقيلة.",
+            "Création d'un plugin WordPress léger avec tables dédiées pour garantir des requêtes rapides.",
         },
         {
           step: "03",
-          title: "بناء مصفوفة أسعار الولايات واستمارة الطلب",
+          title: "Matrice des wilayas & formulaire instantané",
           description:
-            "هيكلة بيانات 58 ولاية جزائرية وربطها بالواجهة لتحديث أسعار التوصيل بشكل تفاعلي فوري دون أي بطء.",
+            "Structuration des tarifs des 58 wilayas avec recalcul dynamique immédiat sans rechargement de page.",
         },
         {
           step: "04",
-          title: "بناء لوحة إدارة الطلبات وطبقة شركات الشحن",
+          title: "Back-office & couche d'adaptation livreurs",
           description:
-            "تطوير جدول الإدارة الداخلي مع أزرار تبديل الحالات، وهندسة واجهة برمجية موحدة لربط شركات الشحن مستقبلاً.",
+            "Développement de l'interface de gestion des commandes et définition des adaptateurs pour les futures intégrations transporteurs.",
         },
         {
           step: "05",
-          title: "ضبط التتبع التسويقي واختبار الأداء النهائي",
+          title: "Synchronisation tracking & optimisation 4G",
           description:
-            "اختبار إطلاق بكسلات ميتا وتيك توك، فحص سرعة الاستجابة على هواتف وشبكات 4G، والتأكد من استقرار تدفق الطلبات.",
+            "Vérification des pixels Meta et TikTok, tests de vitesse sur mobile 4G et validation complète du tunnel.",
         },
       ],
       showcase: {
-        title: "معاينة واجهات النظام وتدفق العمليات",
+        title: "Aperçu des interfaces et du workflow",
         description:
-          "لقطات حقيقية توضح لوحة التحكم المركزية، جدول إدارة الشحن لـ 58 ولاية، واستمارة الطلب السريعة للهواتف.",
+          "Captures réelles présentant le tableau de bord unifié, la grille des 58 wilayas et la page de commande mobile.",
         items: [
           {
             url: "/projects/darna.webp",
             caption:
-              "النظام المتكامل: لوحة تحكم مركزية على جهاز لوحي لإدارة الطلبيات والمؤشرات، مع شاشة إدارة أسعار الولايات وصفحة الطلب على الهاتف.",
+              "Écosystème complet : tableau de bord administrateur sur tablette, configuration mobile des 58 wilayas et page de commande directe.",
+            tag: "Vue d'ensemble du système",
+          },
+        ],
+      },
+      nextProject: {
+        slug: "lumen-store",
+        title: "Lumen Store",
+        category: "E-commerce",
+      },
+    },
+  },
+
+  ar: {
+    darna: {
+      slug: "darna",
+      projectSlug: "darna",
+      title: "DARNA",
+      subtitle: "صفحة بيع سريعة ونظام متكامل لتسيير الطلبات والتوصيل في الجزائر",
+      category: "نظام إدارة التجارة الإلكترونية",
+      year: "2026",
+      role: "تطوير شامل وهندسة برمجية (Full-Stack)",
+      timeline: "واجد وخدام في الإنتاج",
+      heroImage: "/projects/darna.webp",
+      liveUrl: "https://darna.wldelroudjishoes.com",
+      overview: {
+        summary:
+          "DARNA هو حل كامل للتجارة الإلكترونية مخدوم خصيصاً للسوق الجزائري. يجمع بين صفحة منتج خفيفة وسريعة في الهاتف ولوحة تحكم مخصصة على WordPress تنظم طلبيات الدفع عند الاستلام (COD)، أسعار التوصيل لـ 58 ولاية، متابعة الشحن، وتتبع إعلانات السوشيال ميديا.",
+        purpose:
+          "تسهيل الشراء على الزبون في خطوة وحدة باش ما يهربش من صفحة الطلب، وفي نفس الوقت تجميع تأكيد الطلبيات، شركات التوصيل، وأسعار الولايات في بلاصة وحدة للتاجر.",
+        targetAudience:
+          "أصحاب المتاجر الإلكترونية في الجزائر اللي يطلقو إعلانات في فايسبوك وتيك توك ويحتاجو تسيير مضبوط للطلبيات عبر 58 ولاية.",
+        specs: [
+          { label: "البنية البرمجية", value: "إضافة وقالب WordPress مخصص" },
+          { label: "الواجهة الأمامية", value: "JavaScript · Tailwind CSS" },
+          { label: "الواجهة الخلفية", value: "PHP · REST API" },
+          { label: "التغطية", value: "58 ولاية جزائرية (للمنزل والمكتب)" },
+        ],
+      },
+      challenge: {
+        title: "الواقع تاع التجارة الإلكترونية في الجزائر",
+        context:
+          "البيع أونلاين في الجزائر عندو خصوصيات في الدفع والتوصيل اللي المنصات العالمية الجاهزة ما تعالجهاش مليح وحدها.",
+        points: [
+          {
+            title: "الدفع عند الاستلام (COD) هو الأساس",
+            description:
+              "أغلبية الزبائن يخلصو كي يوصلهم الطرد. السلة التقليدية والصفحات الطويلة تعطل الزبون في التيليفون وتنقص المبيعات.",
+          },
+          {
+            title: "اختلاف أسعار التوصيل عبر 58 ولاية",
+            description:
+              "سعر التوصيل يتبدل من ولاية لولاية وبين التوصيل للدار ولا للمكتب (Stop-Desk). الحساب العشوائي يضيعلك فايدتك.",
+          },
+          {
+            title: "تعدد شركات التوصيل",
+            description:
+              "التاجر ساعات يخدم مع كثر من شركة توصيل باش يغطي كامل الولايات، وهذا يطلب بنية مرنة تسهل الربط بلا ما تحصر النظام في شركة وحدة.",
+          },
+          {
+            title: "دقة تتبع الإعلانات",
+            description:
+              "لازم بكسلات Meta و TikTok و Google تسجل الطلبية غير كي تتأكد بالصح، وبلا ما تتكرر إذا الزبون دار إعادة تحميل للصفحة.",
+          },
+        ],
+      },
+      solution: {
+        title: "بنية مخدومة للسرعة والتحكم الكامل",
+        summary:
+          "في بلاصة تركيب عشرات الإضافات الثقيلة اللي تبطأ السيت، بنينا DARNA كنظام مخصص على WordPress يفصل بين صفحة الطلب الخفيفة ولوحة التسيير الداخلية.",
+        pillars: [
+          {
+            tag: "تجربة الطلب",
+            title: "استمارة طلب مباشرة في خطوة وحدة",
+            description:
+              "نحينا خطوات السلة الطويلة وعوضناها باستمارة سريعة في نفس الصفحة: الزبون يخير اللون ولا المقاس والولاية، ويطلع لو السعر الكامل في الحين.",
+          },
+          {
+            tag: "لوحة التحكم",
+            title: "لوحة إدارة شاملة للطلبيات",
+            description:
+              "واجهة مخصصة داخل WordPress باش تشوف الطلبيات الجديدة، تسجل حالة التأكيد بالتيليفون، تتابع الشحن، وتصفي حسب شركة التوصيل.",
+          },
+          {
+            tag: "البيانات",
+            title: "جدول أسعار 58 ولاية",
+            description:
+              "تنظيم كامل لبيانات الولايات مع سعر الدار وسعر المكتب باش الحساب يكون مضبوط في أي ولاية في الجزائر.",
+          },
+          {
+            tag: "الإعلانات",
+            title: "مزامنة بكسلات التتبع",
+            description:
+              "ربط مباشر مع Meta Pixel و TikTok Pixel و Google Tracking لتسجيل المبيعات الحقيقية بدقة.",
+          },
+        ],
+      },
+      architecture: {
+        title: "البنية التقنية وكيفاش تخدم المنظومة",
+        description:
+          "ركزنا على الخفة في شبكات 4G، الحماية من الطلبيات المتكررة، وسهولة تطوير الكود مستقبلاً.",
+        techStack: [
+          {
+            category: "الأساس",
+            items: ["WordPress مخصص", "بنية PHP 8.x", "إضافة برمجية خاصة"],
+            note: "مخدوم بلا page builders ثقيلة باش يفتح السيت بالخف.",
+          },
+          {
+            category: "الواجهة",
+            items: ["Tailwind CSS", "JavaScript حديث", "تصميم متجاوب للهاتف"],
+            note: "ملفات خفيفة مضبوطة على شبكات الهاتف 4G.",
+          },
+          {
+            category: "الـ API والبيانات",
+            items: ["WordPress REST API", "طبقة ربط شركات التوصيل", "ملف أسعار الولايات JSON"],
+            note: "إرسال سريع للطلبات مع فحص فوري للمعلومات.",
+          },
+          {
+            category: "التتبع والإعلانات",
+            items: ["Meta Pixel / Conversions", "TikTok Pixel", "Google Tracking Tag"],
+            note: "منع تكرار تسجيل الشراء عند تحديث الصفحة.",
+          },
+        ],
+        decisions: [
+          {
+            title: "إضافة مخصصة أحسن من الإضافات الجاهزة",
+            reason:
+              "الإضافات الجاهزة تعمر قاعدة البيانات وتثقل الصفحة. برمجة إضافة خاصة خلت الأداء سريع ومضبوط على طريقة الخدمة بالـ COD.",
+          },
+          {
+            title: "فصل منطق الطلبات عن شركات التوصيل (Adapter Pattern)",
+            reason:
+              "درنا طبقة وسيطة تسهل إضافة أي شركة توصيل جديدة مستقبلاً بلا ما نبدلو كود تسيير الطلبيات.",
+          },
+          {
+            title: "حساب السعر فوري في الهاتف مع تحقق في السيرفر",
+            reason:
+              "الزبون يشوف سعر التوصيل يتبدل مباشرة كي يخير الولاية، والسيرفر يعاود يتأكد من السعر قبل حفظ الطلبية للأمان.",
+          },
+        ],
+      },
+      keyFeatures: [
+        {
+          title: "استمارة طلب COD في خطوة وحدة",
+          description:
+            "طلب مباشر فوق صفحة المنتج مع اختيار الولاية وحساب سعر التوصيل أوتوماتيكياً.",
+          status: "Completed",
+        },
+        {
+          title: "لوحة تحكم مركزية للطلبيات",
+          description:
+            "جدول منظم لمراجعة الطلبيات، أرقام الهواتف، العناوين، وحالة التأكيد والشحن.",
+          status: "Completed",
+        },
+        {
+          title: "تسعير 58 ولاية جزائرية",
+          description:
+            "إمكانية ضبط سعر التوصيل للدار وسعر المكتب لكل ولاية بكل مرونة.",
+          status: "Completed",
+        },
+        {
+          title: "ربط Meta و TikTok و Google",
+          description:
+            "إرسال أحداث الشراء للمنصات الإعلانية فور تسجيل الطلبية الصحيحة.",
+          status: "Completed",
+        },
+        {
+          title: "بوابة قابلة للتوسع مع شركات التوصيل",
+          description:
+            "هيكلة مهيأة للربط مع أكثر من 80 شركة توصيل في الجزائر مع توسع نشاط المتجر.",
+          status: "Architectural Target",
+        },
+        {
+          title: "متابعة مراحل الطلب والروتور",
+          description:
+            "تتبع الحالات بوضوح: قيد الانتظار، مؤكد، مشحون، مسلم، ولا روتور.",
+          status: "Completed",
+        },
+      ],
+      developmentProcess: [
+        {
+          step: "01",
+          title: "فهم السوق الجزائري ومسار الطلبية",
+          description:
+            "درسنا كيفاش يشري الزبون في الهاتف وحددنا الخطوات اللي يحتاجها التاجر من الإعلان حتى التوصيل.",
+        },
+        {
+          step: "02",
+          title: "تطوير الإضافة الخاصة وهيكلة البيانات",
+          description:
+            "برمجنا إضافة WordPress خاصة بجداول خفيفة لتخزين الطلبيات بسرعة وبلا ضغط على السيرفر.",
+        },
+        {
+          step: "03",
+          title: "مصفوفة 58 ولاية واستمارة الطلب",
+          description:
+            "بنينا قاعدة بيانات الولايات وربطناها بحساب السعر الفوري بلا أي إعادة تحميل للصفحة.",
+        },
+        {
+          step: "04",
+          title: "لوحة الإدارة وطبقة شركات الشحن",
+          description:
+            "خدمنا جدول تسيير الطلبيات وجهزنا بنية مرنة لربط شركات التوصيل مستقبلاً.",
+        },
+        {
+          step: "05",
+          title: "ضبط البكسلات وتجربة السرعة",
+          description:
+            "جربنا أحداث Meta و TikTok، قسنا السرعة على شبكات 4G، وتأكدنا باللي كامل المسار يمشي بلا أخطاء.",
+        },
+      ],
+      showcase: {
+        title: "معاينة الواجهات وطريقة الخدمة",
+        description:
+          "صور حقيقية تبيّن لوحة التحكم المركزية، تسيير أسعار 58 ولاية، وصفحة الطلب في الهاتف.",
+        items: [
+          {
+            url: "/projects/darna.webp",
+            caption:
+              "النظام كامل: لوحة تحكم على التابليت لإدارة الطلبيات، مع واجهة أسعار الولايات وصفحة الطلب على الهاتف.",
             tag: "نظرة شاملة على النظام",
           },
         ],
@@ -516,7 +738,7 @@ export const caseStudies: Record<"en" | "ar", Record<string, CaseStudyData>> = {
   },
 };
 
-export function getCaseStudy(slug: string, language: "en" | "ar" = "en"): CaseStudyData | null {
+export function getCaseStudy(slug: string, language: Language = "en"): CaseStudyData | null {
   return caseStudies[language]?.[slug] || caseStudies.en?.[slug] || null;
 }
 

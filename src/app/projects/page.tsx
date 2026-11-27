@@ -10,7 +10,7 @@ import type { ProjectTranslation } from "@/data/translations";
 
 /**
  * Data-driven category matching helper that evaluates project categories
- * seamlessly across English and Arabic localization.
+ * seamlessly across English, French, and Arabic localization.
  */
 export function matchesProjectCategory(
   project: ProjectTranslation,
@@ -31,6 +31,8 @@ export function matchesProjectCategory(
   if (filterId === "business-systems") {
     return (
       categoryLower.includes("business system") ||
+      categoryLower.includes("système") ||
+      categoryLower.includes("gestion") ||
       project.category.includes("أنظمة أعمال") ||
       project.category.includes("إدارة التجارة")
     );
@@ -40,6 +42,7 @@ export function matchesProjectCategory(
     return (
       categoryLower.includes("personal web application") ||
       categoryLower.includes("web application") ||
+      categoryLower.includes("application web") ||
       categoryLower.includes("application") ||
       project.category.includes("تطبيق ويب")
     );
@@ -48,6 +51,7 @@ export function matchesProjectCategory(
   if (filterId === "education") {
     return (
       categoryLower.includes("education") ||
+      categoryLower.includes("éducative") ||
       categoryLower.includes("lms") ||
       project.category.includes("تعليم")
     );
