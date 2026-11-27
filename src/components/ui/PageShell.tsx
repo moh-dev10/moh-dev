@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import IntroLoader from "./IntroLoader";
 import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
+import PWABanners from "../pwa/PWABanners";
 
 type PageShellProps = {
   children: ReactNode;
@@ -24,6 +25,8 @@ export default function PageShell({ children }: PageShellProps) {
         </div>
         <Footer />
       </div>
+
+      <PWABanners />
     </>
   );
 }

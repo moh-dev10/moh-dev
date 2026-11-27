@@ -90,6 +90,11 @@ export const metadata: Metadata = {
   creator: "Mohamed Hadou (Moh Dev)",
   publisher: "Moh Dev",
   applicationName: "Moh Dev Portfolio",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Moh Dev",
+  },
   category: "technology",
   formatDetection: {
     email: false,
@@ -115,7 +120,7 @@ export const metadata: Metadata = {
     ],
     shortcut: ["/favicon.ico"],
   },
-  manifest: "/site.webmanifest",
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -165,6 +170,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
         <script
           dangerouslySetInnerHTML={{ __html: themeAndLanguageBootstrapScript }}
         />

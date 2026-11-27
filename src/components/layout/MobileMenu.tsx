@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
+import PWAInstallButton from "@/components/pwa/PWAInstallButton";
 
 export default function MobileMenu() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -111,8 +112,9 @@ export default function MobileMenu() {
             className="absolute left-0 right-0 top-full min-h-[calc(100vh-4rem)] border-b border-[var(--border)] bg-[var(--background)] px-6 py-8"
           >
             <div className="flex flex-col gap-4 max-w-md mx-auto">
-              <div className="pb-4 border-b border-[var(--border)]">
+              <div className="space-y-3 pb-4 border-b border-[var(--border)]">
                 <LanguageSwitcher variant="mobile" />
+                <PWAInstallButton variant="mobile" />
               </div>
 
               {links.map((link, index) => (

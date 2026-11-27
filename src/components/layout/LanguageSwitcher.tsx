@@ -29,9 +29,9 @@ const LANGUAGE_OPTIONS: {
   },
   {
     code: "ar",
-    shortLabel: "عربي",
-    fullLabel: "الدارجة",
-    ariaLabel: "التبديل إلى الدارجة الجزائرية",
+    shortLabel: "العربية",
+    fullLabel: "العربية",
+    ariaLabel: "التبديل إلى العربية",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function LanguageSwitcher({
             onClick={() => setLanguage(opt.code)}
             aria-pressed={active}
             aria-label={opt.ariaLabel}
-            className={`rounded-full px-2.5 py-1 text-[10px] transition-all duration-200 ${
+            className={`rounded-full px-2 sm:px-2.5 py-1 text-[10px] transition-all duration-200 whitespace-nowrap ${
               opt.code !== "ar" ? "tracking-wider" : ""
             } ${
               active

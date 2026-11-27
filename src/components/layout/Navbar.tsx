@@ -5,6 +5,7 @@ import MobileMenu from "./MobileMenu";
 import DesktopNav from "./DesktopNav";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
+import PWAInstallButton from "@/components/pwa/PWAInstallButton";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -53,6 +54,7 @@ export default function Navbar() {
 
         {/* Theme toggle, Language switcher & CTA */}
         <div className="hidden items-center gap-3 md:flex shrink-0">
+          <PWAInstallButton variant="desktop" />
           <ThemeToggle />
           <LanguageSwitcher />
 
@@ -66,7 +68,8 @@ export default function Navbar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden">
+          <PWAInstallButton variant="compact" />
           <ThemeToggle />
           <LanguageSwitcher />
           <MobileMenu />

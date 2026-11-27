@@ -214,6 +214,25 @@ export interface TranslationContent {
     allProjects: string;
     returnHome: string;
   };
+  pwa: {
+    installApp: string;
+    installAppAria: string;
+    installOnIOS: string;
+    iosModalTitle: string;
+    iosModalSubtitle: string;
+    iosStep1: string;
+    iosStep2: string;
+    iosClose: string;
+    offlineBadge: string;
+    offlineBanner: string;
+    offlineTitle: string;
+    offlineDescription: string;
+    retryConnection: string;
+    backHome: string;
+    updateTitle: string;
+    updateButton: string;
+    dismissButton: string;
+  };
 }
 
 export const translations: Record<Language, TranslationContent> = {
@@ -472,6 +491,26 @@ export const translations: Record<Language, TranslationContent> = {
       allProjects: "All Projects",
       returnHome: "Back Home",
     },
+    pwa: {
+      installApp: "Install App",
+      installAppAria: "Install Moh Dev as an app",
+      installOnIOS: "Add to Home",
+      iosModalTitle: "Install Moh Dev on iPhone / iPad",
+      iosModalSubtitle: "Add the portfolio to your home screen for a fast standalone experience.",
+      iosStep1: "Tap the Share button in Safari's navigation bar.",
+      iosStep2: "Scroll down and tap \"Add to Home Screen\".",
+      iosClose: "Got it",
+      offlineBadge: "Offline Mode",
+      offlineBanner: "You are offline — showing cached content.",
+      offlineTitle: "You are currently offline",
+      offlineDescription:
+        "This page hasn't been cached yet. Reconnect to the internet to load new pages, external links, or contact options. Previously cached pages remain available.",
+      retryConnection: "Try again",
+      backHome: "Back home",
+      updateTitle: "A new version of Moh Dev is ready.",
+      updateButton: "Update",
+      dismissButton: "Later",
+    },
   },
 
   fr: {
@@ -729,6 +768,26 @@ export const translations: Record<Language, TranslationContent> = {
       allProjects: "Tous les projets",
       returnHome: "Retour à l'accueil",
     },
+    pwa: {
+      installApp: "Installer",
+      installAppAria: "Installer Moh Dev comme application",
+      installOnIOS: "Écran d'accueil",
+      iosModalTitle: "Installer Moh Dev sur iPhone / iPad",
+      iosModalSubtitle: "Ajoutez le portfolio à votre écran d'accueil pour un accès direct en mode application.",
+      iosStep1: "Appuyez sur le bouton Partager dans la barre de Safari.",
+      iosStep2: "Faites défiler puis sélectionnez « Sur l'écran d'accueil ».",
+      iosClose: "Compris",
+      offlineBadge: "Hors ligne",
+      offlineBanner: "Vous êtes hors ligne — affichage du contenu en cache.",
+      offlineTitle: "Vous êtes actuellement hors ligne",
+      offlineDescription:
+        "Cette page n'est pas encore en cache. Reconnectez-vous à Internet pour ouvrir de nouvelles pages, des liens externes ou nous contacter. Les pages déjà visitées restent accessibles.",
+      retryConnection: "Réessayer",
+      backHome: "Accueil",
+      updateTitle: "Une nouvelle version de Moh Dev est disponible.",
+      updateButton: "Actualiser",
+      dismissButton: "Plus tard",
+    },
   },
 
   ar: {
@@ -985,6 +1044,26 @@ export const translations: Record<Language, TranslationContent> = {
       description: "الرابط اللي راك تحوس عليه ما كانش ولا تبدلت بلاصتو.",
       allProjects: "كامل المشاريع",
       returnHome: "رجوع للرئيسية",
+    },
+    pwa: {
+      installApp: "تيليشارجي التطبيق",
+      installAppAria: "تثبيت Moh Dev كتطبيق على الهاتف",
+      installOnIOS: "زيدها للشاشة",
+      iosModalTitle: "تثبيت Moh Dev على iPhone / iPad",
+      iosModalSubtitle: "زيد البورتفوليو للشاشة الرئيسية تاعك باش تفتحو كي التطبيق.",
+      iosStep1: "اضغط على زر المشاركة (Share) في متصفح Safari.",
+      iosStep2: "هبط لتحت واضغط على « إضافة إلى الشاشة الرئيسية ».",
+      iosClose: "فهمت",
+      offlineBadge: "بلا إنترنت",
+      offlineBanner: "راك بلا إنترنت — راهي تتافيشا النسخة المحفوظة.",
+      offlineTitle: "ما كانش اتصال بالإنترنت دروك",
+      offlineDescription:
+        "هاد الصفحة مازال ما تحفظتش عندك. عاود اتصل بالإنترنت باش تفتح صفحات جديدة ولا تتواصل معايا. الصفحات اللي زرتها من قبل تبقى تخدم.",
+      retryConnection: "عاود جرب",
+      backHome: "الرئيسية",
+      updateTitle: "كاين تحديث جديد للموقع.",
+      updateButton: "تحديث",
+      dismissButton: "من بعد",
     },
   },
 };
